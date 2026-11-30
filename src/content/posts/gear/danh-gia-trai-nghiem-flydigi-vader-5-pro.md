@@ -20,7 +20,7 @@ Sau một thời gian cân nhắc giữa **Direwolf 4** (tiết kiệm), **Apex 
 
 Lý do khá đơn giản: mình cần phím bấm cơ học thật nảy, độ trễ thấp nhất có thể để chơi game hành động/FPS, và thật sự không quá mặn mà với màn hình LCD trên Apex 5 vì sợ tốn pin lẫn đội giá. Dưới đây là toàn bộ cảm nhận cá nhân của mình sau khi mở hộp và chiến đủ thể loại game trên em nó.
 
-![Flydigi Vader 5 Pro](./flydigi/vader-5-pro.jpg)
+![Flydigi Vader 5 Pro trên tay và dock sạc LED matrix thực tế](./flydigi/vader-5-pro-hand-dock.jpg)
 
 ---
 
@@ -34,9 +34,11 @@ Hộp của Vader 5 Pro được đóng gói khá gọn gàng, sạch sẽ. Bên
 - Sách hướng dẫn sử dụng.
 
 > [!NOTE]
-> Bản tiêu chuẩn sẽ **không** kèm theo dock sạc rời hay túi đựng cứng; nếu muốn gọn gàng đặt bàn làm việc thì bạn phải mua thêm dock riêng (hoặc chọn combo có sẵn dock từ shop).
+> Bản tiêu chuẩn sẽ **không** kèm theo dock sạc rời hay túi đựng cứng; nhưng mình khuyên anh em nên lấy luôn **dock sạc LED matrix** đi kèm (hoặc mua combo có dock) — đặt lên bàn vừa gọn góc setup vừa tiện đặt xuống là sạc ngay.
 
 Cảm giác đầu tiên khi cầm lên tay là **đầm, chắc chắn và ôm tay**. Bề mặt báng cầm được phủ lớp **cao su chống trượt (rubberized grip)** có vân nhám nhẹ. Với đứa hay ra mồ hôi tay như mình, lớp báng này giúp giữ tay cầm rất chắc khi combat căng thẳng, hơn hẳn vỏ nhựa trơn trên các dòng giá rẻ như Dune Fox.
+
+![Flydigi Vader 5 Pro đặt trên dock sạc phát sáng tại góc bàn PC](./flydigi/vader-5-pro-charging-dock.jpg)
 
 ---
 
