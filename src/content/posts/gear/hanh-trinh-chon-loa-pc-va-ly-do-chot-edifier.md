@@ -1,6 +1,6 @@
 ---
 title: "Chuyện Mua Loa PC: Hồi Trước Phân Vân Đủ Thứ, Nghe Bạn Xúi Thế Nào Mà Lại Tìm Hiểu Edifier?"
-published: 2026-11-25
+published: 2026-11-01
 description: "Tâm sự hành trình tìm mua loa để bàn PC: từ lúc lạc lối giữa ma trận loa gaming, soundbar cho tới khi nghe bạn giới thiệu dòng loa thùng gỗ Edifier (MR4, R1280DBs, M60)."
 image: "./edifier/mr4.png"
 tags:

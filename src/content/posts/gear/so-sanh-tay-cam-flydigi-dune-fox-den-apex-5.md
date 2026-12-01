@@ -1,6 +1,6 @@
 ---
 title: "So Sánh 4 Dòng Tay Cầm Flydigi: Từ Dune Fox Giá Rẻ Đến Flagship Apex 5"
-published: 2026-11-25
+published: 2026-11-20
 description: "Đánh giá và so sánh chi tiết 4 phân khúc tay cầm chơi game Flydigi phổ biến nhất hiện nay: Dune Fox, Direwolf 4, Vader 5 Pro và Apex 5 — từ cấu hình, cảm giác bấm, độ trễ đến tư vấn chọn mua theo nhu cầu."
 image: "./flydigi/apex-5.png"
 tags:

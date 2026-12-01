@@ -1,6 +1,6 @@
 ---
 title: "Phân Vân Giữa Flydigi Direwolf 4 Và Vader 5 Pro: Có Đáng Bỏ Gấp Đôi Tiền Để Lên Đời?"
-published: 2026-11-25
+published: 2026-11-21
 description: "Đặt lên bàn cân hai mẫu tay cầm hot nhất của Flydigi: Direwolf 4 (~750k) và Vader 5 Pro (~1.5tr). Phân tích những điểm giống, khác biệt thực tế và tư vấn chọn mua chuẩn xác nhất."
 image: "./flydigi/vader-5-pro.jpg"
 tags:

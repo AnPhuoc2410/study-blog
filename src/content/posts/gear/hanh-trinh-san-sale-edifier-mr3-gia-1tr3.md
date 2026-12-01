@@ -1,6 +1,6 @@
 ---
 title: "Chiến Tích Săn Sale Edifier MR3 Giá 1tr3 Trên Shopee: Từ Canh Voucher Mỗi Ngày Đến Pha Suýt Bay Màu Ở Hội Nhóm Pass Đồ"
-published: 2026-11-25
+published: 2026-11-11
 description: "Kể lại hành trình săn cặp loa Edifier MR3 với mức giá 1.3 triệu đồng trên Shopee: chuỗi ngày canh voucher, lượn hội nhóm pass đồ suýt bị scam và cái kết ngọt ngào."
 image: "./edifier/mr3.png"
 tags:

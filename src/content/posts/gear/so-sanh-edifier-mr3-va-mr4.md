@@ -1,6 +1,6 @@
 ---
 title: "So Sánh Edifier MR3 Và Edifier MR4: Đàn Em Ra Sau Có Ngon Hơn Bản Quốc Dân?"
-published: 2026-11-25
+published: 2026-11-05
 description: "Đặt lên bàn cân hai mẫu loa kiểm âm để bàn hot nhất của Edifier: MR3 và MR4. So sánh chi tiết về công suất, Bluetooth 5.4, Hi-Res Audio, App Edifier ConneX và tư vấn chọn mua."
 image: "./edifier/mr3.png"
 tags:
