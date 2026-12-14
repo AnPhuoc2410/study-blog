@@ -3,7 +3,7 @@ title: "Firefly Blog Theme"
 slug: firefly
 published: 2025-10-01
 order: 90
-description: "A feature-rich static blog theme built on Astro 7 and Svelte 5, designed for technical writers and developers."
+description: "Theme blog tĩnh giàu tính năng xây dựng trên Astro 7 và Svelte 5, dành cho người viết kỹ thuật và lập trình viên."
 image: "images/firefly.avif"
 status: "published"
 tags:
@@ -20,14 +20,14 @@ link:
     value: "https://docs-firefly.cuteleaf.cn"
 ---
 
-## Overview
+## Tổng Quan
 
-**Firefly** is a clean, modern blog theme built on Astro and Svelte 5.
+**Firefly** là theme blog gọn gàng, hiện đại xây dựng trên Astro và Svelte 5.
 
-### Core Features
+### Tính Năng Cốt Lõi
 
-- [x] **Astro + Tailwind CSS** &mdash; Fast static site generation with flexible styling.
-- [x] **Smooth Transitions** &mdash; Page navigation with Swup.
-- [x] **Responsive Layout** &mdash; Optimized for mobile, tablet, and desktop screens.
-- [x] **Internationalization (i18n)** &mdash; Full multi-language support.
-- [x] **Full-Text Search** &mdash; Client-side search indexing with Pagefind.
+- [x] **Astro + Tailwind CSS** &mdash; Sinh trang tĩnh nhanh với kiểu dáng linh hoạt.
+- [x] **Chuyển trang mượt** &mdash; Điều hướng trang với Swup.
+- [x] **Bố cục responsive** &mdash; Tối ưu cho điện thoại, máy tính bảng và máy tính để bàn.
+- [x] **Đa ngôn ngữ (i18n)** &mdash; Hỗ trợ đầy đủ nhiều ngôn ngữ.
+- [x] **Tìm kiếm toàn văn** &mdash; Lập chỉ mục tìm kiếm phía client với Pagefind.

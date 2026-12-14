@@ -1,22 +1,22 @@
-# About Me
+# Về Tôi
 
-Hi! I'm **An Phước**, a passionate learner and technology enthusiast.
+Xin chào! Mình là **An Phước**, một người đam mê học hỏi và yêu công nghệ.
 
-Welcome to **Study Blog** &mdash; my personal digital notebook where I document my learning journey, software engineering notes, and discoveries along the way.
+Chào mừng đến với **Study Blog** &mdash; cuốn sổ tay số cá nhân nơi mình ghi lại hành trình học tập, ghi chú về kỹ thuật phần mềm và những điều khám phá được.
 
-## 🛠️ About This Site
+## 🛠️ Về Website Này
 
-This blog is built with [Astro](https://astro.build) and [Svelte](https://svelte.dev), using the [Firefly](https://github.com/CuteLeaf/Firefly) theme.
+Blog được xây dựng bằng [Astro](https://astro.build) và [Svelte](https://svelte.dev), sử dụng theme [Firefly](https://github.com/CuteLeaf/Firefly).
 
-- **Fast & Static:** Pre-rendered pages with minimal client-side JavaScript.
-- **Search & Navigation:** Instant offline full-text search powered by Pagefind.
-- **Modern Design:** Responsive layout, dark/light themes, and interactive reading experiences.
+- **Nhanh & tĩnh:** Trang được render sẵn, JavaScript phía client tối thiểu.
+- **Tìm kiếm & điều hướng:** Tìm kiếm toàn văn tức thì, ngoại tuyến nhờ Pagefind.
+- **Thiết kế hiện đại:** Bố cục responsive, giao diện sáng/tối và trải nghiệm đọc tương tác.
 
-## 📬 Connect With Me
+## 📬 Kết Nối Với Mình
 
 - **GitHub:** [@AnPhuoc2410](https://github.com/AnPhuoc2410)
 - **Repo:** [study-blog](https://github.com/AnPhuoc2410/study-blog)
 
 ---
 
-*Thank you for visiting! Feel free to explore the notes and articles here.*
+*Cảm ơn bạn đã ghé thăm! Cứ thoải mái khám phá các ghi chú và bài viết ở đây nhé.*

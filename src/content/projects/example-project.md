@@ -4,7 +4,7 @@ slug: study-blog
 published: 2026-10-07
 draft: false
 order: 100
-description: "A modern, responsive personal study and technical blog built with Astro, Svelte 5, and Tailwind CSS."
+description: "Blog học tập và kỹ thuật cá nhân hiện đại, responsive, xây dựng bằng Astro, Svelte 5 và Tailwind CSS."
 image: ""
 status: "active"
 tags:
@@ -18,14 +18,14 @@ link:
     value: "https://github.com/AnPhuoc2410/study-blog"
 ---
 
-## About Study Blog
+## Giới Thiệu Study Blog
 
-**Study Blog** is a personal learning portal and technical blog.
+**Study Blog** là cổng học tập và blog kỹ thuật cá nhân.
 
-### Key Features
+### Tính Năng Chính
 
-- ⚡ **Ultra Fast Static Generation:** Built on Astro 7 with zero-JS by default for static content.
-- 🎨 **Modern Design:** Responsive layout, sleek dark/light modes, and custom color accents.
-- 🔍 **Instant Search:** Full-text offline client search with Pagefind.
-- 📐 **Math & Diagrams:** First-class KaTeX formula support and Mermaid diagram rendering.
-- 🌐 **Clean Architecture:** Standardized TypeScript configurations and modular UI components.
+- ⚡ **Sinh trang tĩnh siêu nhanh:** Xây dựng trên Astro 7, mặc định không JS cho nội dung tĩnh.
+- 🎨 **Thiết kế hiện đại:** Bố cục responsive, chế độ sáng/tối mượt mà và màu nhấn tùy chỉnh.
+- 🔍 **Tìm kiếm tức thì:** Tìm kiếm toàn văn ngoại tuyến phía client với Pagefind.
+- 📐 **Toán & sơ đồ:** Hỗ trợ công thức KaTeX và sơ đồ Mermaid.
+- 🌐 **Kiến trúc sạch:** Cấu hình TypeScript chuẩn hóa và component UI theo module.

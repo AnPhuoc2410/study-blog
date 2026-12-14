@@ -1,7 +1,7 @@
 ---
-title: "Simple React Snippets: Essential React Snippets & Commands"
+title: "Simple React Snippets: Bộ Snippet Và Lệnh React Thiết Yếu"
 published: 2026-10-13
-description: "The essential collection of React Snippets and commands for faster React development."
+description: "Bộ sưu tập snippet và lệnh React thiết yếu giúp lập trình React nhanh hơn."
 image: "../images/firefly1.avif"
 tags:
   - React
@@ -19,21 +19,19 @@ seriesOrder: 4
 
 # Simple React Snippets
 
-The essential collection of React Snippets and commands.
+Bộ sưu tập snippet và lệnh React thiết yếu.
 
-## Features
+## Tính năng
 
-Only what you need and nothing more. **No Redux. No React Native.**
+Chỉ có những gì bạn cần, không hơn. **Không Redux. Không React Native.**
 
-Simply, simple React snippets.
+Đơn giản là những snippet React đơn giản.
 
-These snippets were selected carefully from my own day-to-day React use. Not
-everything in React is included here. This is a hand selected set of snippets
-that work the way that you would expect, not just a copy of the documentation.
+Các snippet này được chọn lọc kỹ từ việc dùng React hằng ngày của tôi. Không phải mọi thứ trong React đều có ở đây. Đây là bộ snippet chọn tay, hoạt động đúng như bạn mong đợi, chứ không chỉ là bản sao của tài liệu.
 
-## Snippets
+## Danh sách snippet
 
-| Snippet | Renders                                       |
+| Snippet | Kết quả                                       |
 | ------- | --------------------------------------------- |
 | `imr`   | Import React                                  |
 | `imrc`  | Import React / Component                      |
@@ -43,7 +41,7 @@ that work the way that you would expect, not just a copy of the documentation.
 | `impt`  | Import PropTypes                              |
 | `impc`  | Import React / PureComponent                  |
 | `cc`    | Class Component                               |
-| `ccc`   | Class Component With Constructor              |
+| `ccc`   | Class Component có Constructor                |
 | `cpc`   | Class Pure Component                          |
 | `ffc`   | Function Component                            |
 | `sfc`   | Stateless Function Component (Arrow function) |
@@ -61,14 +59,14 @@ that work the way that you would expect, not just a copy of the documentation.
 | `gsbu`  | getSnapshotBeforeUpdate                       |
 | `ss`    | setState                                      |
 | `ssf`   | Functional setState                           |
-| `usf`   | Declare a new state variable using State Hook |
+| `usf`   | Khai báo biến state mới bằng State Hook       |
 | `ren`   | render                                        |
 | `rprop` | Render Prop                                   |
 | `hoc`   | Higher Order Component                        |
 | `cp`    | Context Provider                              |
 | `cpf`   | Class Property Function                       |
 
-## Full Expansions
+## Mở Rộng Đầy Đủ
 
 ### imr - Import React
 
@@ -128,7 +126,7 @@ class | extends React.Component {
 export default |;
 ```
 
-### ccc - Class Component With Constructor
+### ccc - Class Component có Constructor
 
 ```javascript
 class | extends Component {
@@ -204,7 +202,7 @@ useCallback((val) => {
 ### cwm - componentWillMount
 
 ```javascript
-//WARNING! To be deprecated in React v17. Use componentDidMount instead.
+//CẢNH BÁO! Sẽ bị loại bỏ từ React v17. Hãy dùng componentDidMount.
 componentWillMount() {
   |
 }
@@ -213,7 +211,7 @@ componentWillMount() {
 ### cwrp - componentWillReceiveProps
 
 ```javascript
-//WARNING! To be deprecated in React v17. Use new lifecycle static getDerivedStateFromProps instead.
+//CẢNH BÁO! Sẽ bị loại bỏ từ React v17. Hãy dùng lifecycle mới static getDerivedStateFromProps.
 componentWillReceiveProps(nextProps) {
   |
 }
@@ -238,7 +236,7 @@ shouldComponentUpdate(nextProps, nextState) {
 ### cwu - componentWillUpdate
 
 ```javascript
-//WARNING! To be deprecated in React v17. Use componentDidUpdate instead.
+//CẢNH BÁO! Sẽ bị loại bỏ từ React v17. Hãy dùng componentDidUpdate.
 componentWillUpdate(nextProps, nextState) {
   |
 }
@@ -290,13 +288,13 @@ this.setState(prevState => {
 });
 ```
 
-### usf - Declare a new state variable using State Hook
+### usf - Khai báo biến state mới bằng State Hook
 
 ```javascript
 const [|, set|] = useState();
 ```
 
-_Hit Tab to apply CamelCase to function. e.g. [count, setCount]_
+_Nhấn Tab để áp dụng CamelCase cho hàm, ví dụ: [count, setCount]_
 
 ### ren - render
 
@@ -347,16 +345,14 @@ function | (|) {
   }
 ```
 
-## Commands
+## Lệnh
 
 ### React: class to className
 
-Changes all occurences of `class` in JSX to `className`. This transform is safe
-to run multiple times on any document. No text needs to be selected as the
-command is executed on the entire document.
+Đổi tất cả `class` trong JSX thành `className`. Thao tác này an toàn khi chạy nhiều lần trên bất kỳ tài liệu nào. Không cần bôi đen văn bản vì lệnh được thực thi trên toàn bộ tài liệu.
 
 ![React: class to className](https://i.imgur.com/i1ZwvOu.gif)
 
-## Thank You! ❤️
+## Lời Cảm Ơn ❤️
 
-While I wrote the initial version of this extension, many people (too many to name) have helped make it what it is today. From providing TypeScript definitions to keeping up with changing API and best practices. If you are enjoying this extension, you have the great React community to thank.
+Dù tôi là người viết phiên bản đầu tiên của extension này, rất nhiều người (không thể kể hết) đã góp phần làm nên diện mạo như hôm nay: từ việc cung cấp định nghĩa TypeScript đến cập nhật theo API và best practice thay đổi. Nếu bạn thích extension này, hãy cảm ơn cộng đồng React tuyệt vời.
