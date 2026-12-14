@@ -222,7 +222,7 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		pageKey: "bangumi",
 	},
 	Movies: {
-		name: "Phim",
+		name: "电影",
 		url: "/movies/",
 		icon: "material-symbols:movie-rounded",
 		pageKey: "tmdb",

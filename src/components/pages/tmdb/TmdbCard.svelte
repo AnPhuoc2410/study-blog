@@ -27,7 +27,9 @@ const altTitle = $derived(
 function handleLoad(e: Event) {
 	const img = e.currentTarget as HTMLImageElement;
 	img.style.opacity = "1";
-	img.parentElement?.querySelector(".lqip-placeholder")?.classList.add("loaded");
+	img.parentElement
+		?.querySelector(".lqip-placeholder")
+		?.classList.add("loaded");
 }
 
 function handleError(e: Event) {

@@ -291,6 +291,21 @@ export const zh_CN: Translation = {
 	[Key.malSeasonSummer]: "夏季",
 	[Key.malSeasonFall]: "秋季",
 
+	// TMDB
+	[Key.tmdb]: "电影",
+	[Key.tmdbSubtitle]: "常看的电影与剧集 · 数据来自 TMDB",
+	[Key.tmdbCategoryMovie]: "电影",
+	[Key.tmdbCategoryTv]: "剧集",
+	[Key.tmdbEmpty]: "暂无数据",
+	[Key.tmdbEmptyReason]: "请在 TMDB 列表中添加影片，或检查列表 ID 是否正确。",
+	[Key.tmdbFetchError]: "TMDB 数据获取失败",
+	[Key.tmdbFetchErrorDesc]:
+		"构建时无法从 TMDB API 获取数据，请检查 Token、列表 ID 及网络连接。",
+	[Key.tmdbNotConfigured]: "未配置 TMDB",
+	[Key.tmdbNotConfiguredDesc]:
+		"请在 src/config/siteConfig.ts 中配置 tmdb.listId，并设置环境变量 TMDB_READ_TOKEN。",
+	[Key.tmdbLastUpdated]: "数据更新日期",
+
 	// 分页
 	[Key.paginationFirst]: "首页",
 	[Key.paginationPrev]: "上一页",

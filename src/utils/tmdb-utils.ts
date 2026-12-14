@@ -1,3 +1,5 @@
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import type {
 	TmdbListItem,
 	TmdbListResponse,
@@ -99,17 +101,18 @@ export async function fetchTmdbList(
 	return movies;
 }
 
-export const TMDB_CATEGORY_NAMES: Record<TmdbMediaType, string> = {
-	movie: "Phim lẻ",
-	tv: "Phim bộ",
-};
+export function getTmdbCategoryName(mediaType: TmdbMediaType): string {
+	return mediaType === "tv"
+		? i18n(I18nKey.tmdbCategoryTv)
+		: i18n(I18nKey.tmdbCategoryMovie);
+}
 
 /** Gom phim theo loại (movie/tv); loại rỗng sẽ không xuất hiện */
 export function buildTmdbCategories(movies: TmdbMovie[]): TmdbCategory[] {
 	return (["movie", "tv"] as const)
 		.map((id) => {
 			const items = movies.filter((m) => m.mediaType === id);
-			return { id, name: TMDB_CATEGORY_NAMES[id], count: items.length, items };
+			return { id, name: getTmdbCategoryName(id), count: items.length, items };
 		})
 		.filter((category) => category.count > 0);
 }

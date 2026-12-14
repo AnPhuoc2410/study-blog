@@ -2,6 +2,8 @@
 import { Icon } from "astro-icon/components";
 import TmdbGrid from "@/components/pages/tmdb/TmdbGrid.svelte";
 import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/common.css";
 import "@/styles/pages/media-grid.css";
@@ -52,7 +54,7 @@ if (isConfigured) {
 const categories = buildTmdbCategories(movies);
 ---
 
-<MainGridLayout title="Phim" description="Những bộ phim mình hay xem, lấy từ TMDB">
+<MainGridLayout title={i18n(I18nKey.tmdb)} description={i18n(I18nKey.tmdbSubtitle)}>
   <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
     <div class="card-base z-10 px-4 sm:px-6 md:px-9 py-4 sm:py-6 relative w-full">
       <div class="relative w-full mb-8">
@@ -62,11 +64,11 @@ const categories = buildTmdbCategories(movies);
               <Icon name="material-symbols:movie-rounded" />
             </div>
             <div>
-              <h2>Phim</h2>
-              <p>Những bộ phim mình hay xem · dữ liệu từ TMDB</p>
+              <h2>{i18n(I18nKey.tmdb)}</h2>
+              <p>{i18n(I18nKey.tmdbSubtitle)}</p>
             </div>
             <p class="page-updated">
-              <span>Cập nhật lúc</span>
+              <span>{i18n(I18nKey.tmdbLastUpdated)}</span>
               <span>{buildTime}</span>
             </p>
           </div>
@@ -77,9 +79,11 @@ const categories = buildTmdbCategories(movies);
             <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
               <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
             </div>
-            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">Chưa cấu hình TMDB</h2>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.tmdbNotConfigured)}
+            </h2>
             <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
-              Đặt <code>tmdb.listId</code> trong siteConfig và biến môi trường <code>TMDB_READ_TOKEN</code>.
+              {i18n(I18nKey.tmdbNotConfiguredDesc)}
             </p>
           </div>
         ) : fetchFailed ? (
@@ -87,17 +91,26 @@ const categories = buildTmdbCategories(movies);
             <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
               <Icon name="material-symbols:error-outline" class="text-[2rem] text-red-500" />
             </div>
-            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">Không tải được danh sách phim</h2>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.tmdbFetchError)}
+            </h2>
             <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
-              Kiểm tra token, ID list hoặc kết nối mạng rồi thử lại.
+              {i18n(I18nKey.tmdbFetchErrorDesc)}
             </p>
           </div>
         ) : categories.length > 0 ? (
           <TmdbGrid client:load categories={categories} />
         ) : (
           <div class="text-center py-16">
-            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">Danh sách đang trống</h2>
-            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">Hãy thêm phim vào list trên TMDB.</p>
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.tmdbEmpty)}
+            </h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              {i18n(I18nKey.tmdbEmptyReason)}
+            </p>
           </div>
         )}
       </div>

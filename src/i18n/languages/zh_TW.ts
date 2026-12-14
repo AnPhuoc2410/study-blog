@@ -293,6 +293,21 @@ export const zh_TW: Translation = {
 	[Key.malSeasonSummer]: "夏季",
 	[Key.malSeasonFall]: "秋季",
 
+	// TMDB
+	[Key.tmdb]: "電影",
+	[Key.tmdbSubtitle]: "常看的電影與影集 · 資料來自 TMDB",
+	[Key.tmdbCategoryMovie]: "電影",
+	[Key.tmdbCategoryTv]: "影集",
+	[Key.tmdbEmpty]: "暫無資料",
+	[Key.tmdbEmptyReason]: "請在 TMDB 清單中加入影片，或檢查清單 ID 是否正確。",
+	[Key.tmdbFetchError]: "TMDB 資料取得失敗",
+	[Key.tmdbFetchErrorDesc]:
+		"建置時無法從 TMDB API 取得資料，請檢查 Token、清單 ID 與網路連線。",
+	[Key.tmdbNotConfigured]: "尚未設定 TMDB",
+	[Key.tmdbNotConfiguredDesc]:
+		"請在 src/config/siteConfig.ts 中設定 tmdb.listId，並設定環境變數 TMDB_READ_TOKEN。",
+	[Key.tmdbLastUpdated]: "資料更新日期",
+
 	// 分頁
 	[Key.paginationFirst]: "首頁",
 	[Key.paginationPrev]: "上一頁",

@@ -296,6 +296,22 @@ export const ru: Translation = {
 	[Key.malSeasonSummer]: "Лето",
 	[Key.malSeasonFall]: "Осень",
 
+	// TMDB
+	[Key.tmdb]: "Фильмы",
+	[Key.tmdbSubtitle]: "Любимые фильмы и сериалы · данные TMDB",
+	[Key.tmdbCategoryMovie]: "Фильмы",
+	[Key.tmdbCategoryTv]: "Сериалы",
+	[Key.tmdbEmpty]: "Нет данных",
+	[Key.tmdbEmptyReason]:
+		"Добавьте фильмы в список на TMDB или проверьте ID списка.",
+	[Key.tmdbFetchError]: "Не удалось загрузить данные TMDB",
+	[Key.tmdbFetchErrorDesc]:
+		"Ошибка при загрузке данных из TMDB API во время сборки. Проверьте токен, ID списка и сетевое подключение.",
+	[Key.tmdbNotConfigured]: "TMDB не настроен",
+	[Key.tmdbNotConfiguredDesc]:
+		"Укажите tmdb.listId в src/config/siteConfig.ts и переменную окружения TMDB_READ_TOKEN.",
+	[Key.tmdbLastUpdated]: "Данные обновлены",
+
 	// Пагинация
 	[Key.paginationFirst]: "Первая",
 	[Key.paginationPrev]: "Предыдущая",

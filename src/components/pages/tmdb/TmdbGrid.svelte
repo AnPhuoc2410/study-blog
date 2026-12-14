@@ -34,7 +34,10 @@ function handleCategoryChange(id: string) {
 }
 
 function goToPage(page: number) {
-	const total = Math.max(1, Math.ceil((current?.items.length ?? 0) / itemsPerPage));
+	const total = Math.max(
+		1,
+		Math.ceil((current?.items.length ?? 0) / itemsPerPage),
+	);
 	if (page >= 1 && page <= total) currentPage = page;
 }
 </script>

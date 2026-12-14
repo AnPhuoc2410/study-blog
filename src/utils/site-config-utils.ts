@@ -27,6 +27,7 @@ function normalizeSiteLang(
 	if (v === "ja" || v === "ja_jp" || v === "ja-jp") return "ja";
 	if (v === "ru" || v === "ru_ru" || v === "ru-ru") return "ru";
 	if (v === "ko" || v === "ko_kr" || v === "ko-kr") return "ko";
+	if (v === "vi" || v === "vi_vn" || v === "vi-vn") return "vi";
 	if (
 		v === "en" ||
 		v === "en_us" ||
@@ -61,6 +62,8 @@ export function getOgLocale(lang: string): string {
 			return "ko_KR";
 		case "ru":
 			return "ru_RU";
+		case "vi":
+			return "vi_VN";
 		default:
 			return "en_US";
 	}

@@ -295,6 +295,22 @@ export const ja: Translation = {
 	[Key.malSeasonSummer]: "夏",
 	[Key.malSeasonFall]: "秋",
 
+	// TMDB
+	[Key.tmdb]: "映画",
+	[Key.tmdbSubtitle]: "お気に入りの映画・ドラマ · TMDB 提供",
+	[Key.tmdbCategoryMovie]: "映画",
+	[Key.tmdbCategoryTv]: "ドラマ・番組",
+	[Key.tmdbEmpty]: "データなし",
+	[Key.tmdbEmptyReason]:
+		"TMDB リストに作品を追加するか、リスト ID を確認してください。",
+	[Key.tmdbFetchError]: "TMDB データの取得に失敗しました",
+	[Key.tmdbFetchErrorDesc]:
+		"ビルド時に TMDB API からデータを取得できませんでした。トークン、リスト ID、ネットワーク接続を確認してください。",
+	[Key.tmdbNotConfigured]: "TMDB が未設定です",
+	[Key.tmdbNotConfiguredDesc]:
+		"src/config/siteConfig.ts の tmdb.listId と環境変数 TMDB_READ_TOKEN を設定してください。",
+	[Key.tmdbLastUpdated]: "データ更新日",
+
 	// ページネーション
 	[Key.paginationFirst]: "最初",
 	[Key.paginationPrev]: "前へ",

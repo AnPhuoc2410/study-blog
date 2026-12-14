@@ -296,6 +296,22 @@ export const en: Translation = {
 	[Key.malSeasonSummer]: "Summer",
 	[Key.malSeasonFall]: "Fall",
 
+	// TMDB
+	[Key.tmdb]: "Movies",
+	[Key.tmdbSubtitle]: "Movies & TV shows I enjoy · powered by TMDB",
+	[Key.tmdbCategoryMovie]: "Movies",
+	[Key.tmdbCategoryTv]: "TV Shows",
+	[Key.tmdbEmpty]: "No Data",
+	[Key.tmdbEmptyReason]:
+		"Please add movies to your TMDB list or verify the list ID.",
+	[Key.tmdbFetchError]: "TMDB Data Fetch Failed",
+	[Key.tmdbFetchErrorDesc]:
+		"Failed to fetch data from TMDB API during build. Please check your token, list ID, and network connection.",
+	[Key.tmdbNotConfigured]: "TMDB Not Configured",
+	[Key.tmdbNotConfiguredDesc]:
+		"Please configure tmdb.listId in src/config/siteConfig.ts and the TMDB_READ_TOKEN environment variable.",
+	[Key.tmdbLastUpdated]: "Data updated on",
+
 	// Pagination
 	[Key.paginationFirst]: "First",
 	[Key.paginationPrev]: "Previous",

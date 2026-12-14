@@ -288,6 +288,19 @@ enum I18nKey {
 	malSeasonSummer = "malSeasonSummer",
 	malSeasonFall = "malSeasonFall",
 
+	// TMDB
+	tmdb = "tmdb",
+	tmdbSubtitle = "tmdbSubtitle",
+	tmdbCategoryMovie = "tmdbCategoryMovie",
+	tmdbCategoryTv = "tmdbCategoryTv",
+	tmdbEmpty = "tmdbEmpty",
+	tmdbEmptyReason = "tmdbEmptyReason",
+	tmdbFetchError = "tmdbFetchError",
+	tmdbFetchErrorDesc = "tmdbFetchErrorDesc",
+	tmdbNotConfigured = "tmdbNotConfigured",
+	tmdbNotConfiguredDesc = "tmdbNotConfiguredDesc",
+	tmdbLastUpdated = "tmdbLastUpdated",
+
 	// 分页
 	paginationFirst = "paginationFirst",
 	paginationPrev = "paginationPrev",

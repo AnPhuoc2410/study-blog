@@ -295,6 +295,22 @@ export const ko: Translation = {
 	[Key.malSeasonSummer]: "여름",
 	[Key.malSeasonFall]: "가을",
 
+	// TMDB
+	[Key.tmdb]: "영화",
+	[Key.tmdbSubtitle]: "자주 보는 영화 및 시리즈 · TMDB 제공",
+	[Key.tmdbCategoryMovie]: "영화",
+	[Key.tmdbCategoryTv]: "TV 시리즈",
+	[Key.tmdbEmpty]: "데이터 없음",
+	[Key.tmdbEmptyReason]:
+		"TMDB 목록에 작품을 추가하거나 목록 ID를 확인해 주세요.",
+	[Key.tmdbFetchError]: "TMDB 데이터를 불러오지 못했습니다",
+	[Key.tmdbFetchErrorDesc]:
+		"빌드 중 TMDB API에서 데이터를 가져오지 못했습니다. 토큰, 목록 ID 및 네트워크 연결을 확인해 주세요.",
+	[Key.tmdbNotConfigured]: "TMDB가 설정되지 않았습니다",
+	[Key.tmdbNotConfiguredDesc]:
+		"src/config/siteConfig.ts에서 tmdb.listId를 설정하고 TMDB_READ_TOKEN 환경 변수를 추가해 주세요.",
+	[Key.tmdbLastUpdated]: "데이터 업데이트 날짜",
+
 	// Pagination
 	[Key.paginationFirst]: "처음",
 	[Key.paginationPrev]: "이전",
