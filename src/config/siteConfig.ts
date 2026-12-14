@@ -33,6 +33,8 @@ const pages = resolvePageToggles({
 	vndb: false,
 	// MyAnimeList页面开关
 	mal: true,
+	// TMDB 电影页面开关
+	tmdb: true,
 
 	// ── 关于 (About) ──────────────────────────────────
 
@@ -322,6 +324,16 @@ export const siteConfig: SiteConfig = {
 		mangaBaseUrl: "https://myanimelist.net/manga/",
 		// NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
 		nsfw: "hide",
+	},
+
+	// ── TMDB 电影配置 ──────────────────────────────────
+	// Token 不放在这里，请设置环境变量 TMDB_READ_TOKEN
+	tmdb: {
+		listId: "8727482",
+		apiUrl: "https://api.themoviedb.org/4",
+		imageBaseUrl: "https://image.tmdb.org/t/p/w342",
+		detailBaseUrl: "https://www.themoviedb.org/",
+		language: "vi-VN",
 	},
 
 	// ── 图像优化配置 ──────────────────────────────────

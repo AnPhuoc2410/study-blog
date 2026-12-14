@@ -1,0 +1,106 @@
+---
+import { Icon } from "astro-icon/components";
+import TmdbGrid from "@/components/pages/tmdb/TmdbGrid.svelte";
+import { siteConfig } from "@/config";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/common.css";
+import "@/styles/pages/media-grid.css";
+import type { TmdbMovie } from "@/types/tmdb";
+import { formatDateI18n } from "@/utils/date-utils";
+import { buildTmdbCategories, fetchTmdbList } from "@/utils/tmdb-utils";
+
+// Kiểm tra trang có được bật không
+if (!siteConfig.pages.tmdb) {
+	return Astro.redirect("/404/");
+}
+
+const buildTime = formatDateI18n(new Date());
+
+////////////// TMDB cấu hình ////////////////////////
+const tmdbConfig = {
+	listId: siteConfig.tmdb?.listId || "",
+	apiUrl: siteConfig.tmdb?.apiUrl || "https://api.themoviedb.org/4",
+	imageBaseUrl:
+		siteConfig.tmdb?.imageBaseUrl || "https://image.tmdb.org/t/p/w342",
+	detailBaseUrl:
+		siteConfig.tmdb?.detailBaseUrl || "https://www.themoviedb.org/",
+	language: siteConfig.tmdb?.language || "vi-VN",
+	// Token là bí mật: chỉ đọc từ biến môi trường, không đặt trong config
+	token: (import.meta.env.TMDB_READ_TOKEN as string | undefined) || "",
+};
+//////////////////////////////////////////////////
+
+const isConfigured =
+	tmdbConfig.listId.trim() !== "" && tmdbConfig.token.trim() !== "";
+
+// Dev: chỉ lấy 1 trang để tải nhanh (0 = không giới hạn)
+const isDev = import.meta.env.DEV;
+
+let movies: TmdbMovie[] = [];
+let fetchFailed = false;
+
+if (isConfigured) {
+	try {
+		movies = await fetchTmdbList({ ...tmdbConfig, maxPages: isDev ? 1 : 0 });
+		console.log(`[TMDB] List ${tmdbConfig.listId}: ${movies.length} mục`);
+	} catch (error) {
+		console.error("[TMDB] Không lấy được danh sách phim:", error);
+		fetchFailed = true;
+	}
+}
+
+const categories = buildTmdbCategories(movies);
+---
+
+<MainGridLayout title="Phim" description="Những bộ phim mình hay xem, lấy từ TMDB">
+  <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
+    <div class="card-base z-10 px-4 sm:px-6 md:px-9 py-4 sm:py-6 relative w-full">
+      <div class="relative w-full mb-8">
+        <div class="mb-6">
+          <div class="page-heading">
+            <div class="page-icon" aria-hidden="true">
+              <Icon name="material-symbols:movie-rounded" />
+            </div>
+            <div>
+              <h2>Phim</h2>
+              <p>Những bộ phim mình hay xem · dữ liệu từ TMDB</p>
+            </div>
+            <p class="page-updated">
+              <span>Cập nhật lúc</span>
+              <span>{buildTime}</span>
+            </p>
+          </div>
+        </div>
+
+        {!isConfigured ? (
+          <div class="text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">Chưa cấu hình TMDB</h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              Đặt <code>tmdb.listId</code> trong siteConfig và biến môi trường <code>TMDB_READ_TOKEN</code>.
+            </p>
+          </div>
+        ) : fetchFailed ? (
+          <div class="text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:error-outline" class="text-[2rem] text-red-500" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">Không tải được danh sách phim</h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              Kiểm tra token, ID list hoặc kết nối mạng rồi thử lại.
+            </p>
+          </div>
+        ) : categories.length > 0 ? (
+          <TmdbGrid client:load categories={categories} />
+        ) : (
+          <div class="text-center py-16">
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">Danh sách đang trống</h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">Hãy thêm phim vào list trên TMDB.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</MainGridLayout>

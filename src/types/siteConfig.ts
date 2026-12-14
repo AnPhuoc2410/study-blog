@@ -93,6 +93,7 @@ export type SiteConfig = {
 		bangumi: boolean;
 		vndb: boolean;
 		mal: boolean; // MyAnimeList 页面开关
+		tmdb: boolean; // TMDB 电影页面开关
 		gallery: boolean; // 相册页面开关
 		bilibili: boolean; // 哔哩哔哩追番页面开关
 		dynamic: boolean; // 动态页面开关
@@ -211,6 +212,15 @@ export type SiteConfig = {
 		animeBaseUrl?: string; // 动画条目详情页地址，末尾需要带 /
 		mangaBaseUrl?: string; // 漫画条目详情页地址，末尾需要带 /
 		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
+	};
+
+	// TMDB 电影列表配置（token 为机密，仅通过环境变量 TMDB_READ_TOKEN 提供）
+	tmdb?: {
+		listId?: string; // TMDB List ID（数字）
+		apiUrl?: string; // TMDB API v4 地址
+		imageBaseUrl?: string; // 海报基础地址（含尺寸）
+		detailBaseUrl?: string; // 详情页基础地址，末尾需要带 /
+		language?: string; // 返回内容语言，如 vi-VN
 	};
 
 	// Bilibili 配置

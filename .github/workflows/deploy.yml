@@ -39,6 +39,8 @@ jobs:
       
       - name: Build site
         run: pnpm run build
+        env:
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
 
       - name: Create .nojekyll file
         run: touch dist/.nojekyll
