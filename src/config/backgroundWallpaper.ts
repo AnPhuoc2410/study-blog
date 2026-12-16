@@ -38,12 +38,17 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	src: {
 		// 桌面背景图片（支持单张或多张随机）
 		desktop: [
+			"assets/images/DesktopWallpaper/center-cyber-core.webp",
+			"assets/images/DesktopWallpaper/center-gaming-setup.webp",
+			"assets/images/DesktopWallpaper/center-neon-portal.webp",
 			"assets/images/DesktopWallpaper/dev-gaming-desk.webp",
 			"assets/images/DesktopWallpaper/cyber-code-horizon.webp",
 			"assets/images/DesktopWallpaper/neon-gamer-loft.webp",
 		],
 		// 移动背景图片（支持单张或多张随机）
 		mobile: [
+			"assets/images/MobileWallpaper/center-cyber-core-mobile.webp",
+			"assets/images/MobileWallpaper/center-neon-portal-mobile.webp",
 			"assets/images/MobileWallpaper/dev-gaming-mobile-1.webp",
 			"assets/images/MobileWallpaper/dev-gaming-mobile-2.webp",
 		],
@@ -61,7 +66,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 是否启用主页横幅文字
 			enable: true,
 			// 主页横幅主标题
-			title: "Study Blog",
+			title: "An Phước",
 			// 主页横幅主标题字体大小
 			titleSize: "4.5rem",
 			// 主页横幅副标题

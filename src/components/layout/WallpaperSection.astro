@@ -585,30 +585,24 @@ const wallpaperPosition = state.isFullscreenMode
                 ></path>
             </defs>
             <g>
-                <!-- 静态占位波浪:四层霓虹波峰与 Canvas 首帧对齐，避免首屏闪烁 -->
+                <!-- 静态占位波浪:四层无边框视差波浪与 Canvas 首帧对齐，避免首屏闪烁 -->
                 <use
                     xlink:href="#gentle-wave"
                     x="-42.000"
                     y="-2"
-                    class="opacity-25 fill-(--primary)"
+                    class="opacity-22 fill-(--primary)"
                 ></use>
                 <use
                     xlink:href="#gentle-wave"
                     x="2.641"
                     y="1"
-                    class="opacity-40 fill-(--page-bg)"
-                    stroke="var(--primary)"
-                    stroke-opacity="0.5"
-                    stroke-width="0.8"
+                    class="opacity-38 fill-(--page-bg)"
                 ></use>
                 <use
                     xlink:href="#gentle-wave"
                     x="48.944"
                     y="4"
-                    class="opacity-70 fill-(--page-bg)"
-                    stroke="var(--primary)"
-                    stroke-opacity="0.3"
-                    stroke-width="0.7"
+                    class="opacity-68 fill-(--page-bg)"
                 ></use>
                 <use
                     xlink:href="#gentle-wave"

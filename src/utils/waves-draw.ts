@@ -20,10 +20,6 @@ export const VIEWBOX = { x: 0, y: 24, w: 150, h: 28 } as const;
 export const WAVE_PATH_D: string =
 	"M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v48h-352z";
 
-/** 波峰轮廓路径(不含底部闭合矩形，用于绘制霓虹高光描边) */
-export const WAVE_CREST_PATH_D: string =
-	"M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18";
-
 /** 路径局部 x 最小值(path 起点 x = -160) */
 export const WAVE_PATH_X_MIN: number = -160;
 /** 路径局部 x 最大值(path 终点 v48h-352z 回到 -160,最大 x = 192) */
@@ -34,7 +30,7 @@ export const WAVE_X_MAX: number = WAVE_PATH_X_MAX + 48; // 240
 /** 条带宽度 = 波浪跨度(352 个 viewBox 单位) */
 export const WAVE_STRIP_W: number = WAVE_X_MAX - WAVE_X_MIN;
 
-/** 波浪层参数(透明度、垂直偏移、振幅缩放、霓虹描边、动画时长/延迟与方向) */
+/** 波浪层参数(透明度、垂直偏移、振幅缩放、动画时长/延迟与方向) */
 export interface WavesLayer {
 	/** `<use y>` 的 viewBox 垂直偏移 */
 	y: number;
@@ -44,8 +40,6 @@ export interface WavesLayer {
 	alpha: number;
 	/** 填充色来源："page" 为 --page-bg，"primary" 为 --primary */
 	fillKind: "page" | "primary";
-	/** 波峰霓虹描边透明度 */
-	strokeAlpha: number;
 	/** animation-duration (秒) */
 	duration: number;
 	/** animation-delay (负数表示从循环中途开始) */
@@ -58,9 +52,8 @@ export const WAVE_LAYERS: readonly WavesLayer[] = [
 	{
 		y: -2,
 		scaleY: 1.18,
-		alpha: 0.24,
+		alpha: 0.22,
 		fillKind: "primary",
-		strokeAlpha: 0.45,
 		duration: 14,
 		delay: 0,
 		direction: 1,
@@ -70,7 +63,6 @@ export const WAVE_LAYERS: readonly WavesLayer[] = [
 		scaleY: 1.06,
 		alpha: 0.38,
 		fillKind: "page",
-		strokeAlpha: 0.6,
 		duration: 10,
 		delay: -3.2,
 		direction: -1,
@@ -80,7 +72,6 @@ export const WAVE_LAYERS: readonly WavesLayer[] = [
 		scaleY: 1.0,
 		alpha: 0.68,
 		fillKind: "page",
-		strokeAlpha: 0.35,
 		duration: 8,
 		delay: -5.4,
 		direction: 1,
@@ -90,7 +81,6 @@ export const WAVE_LAYERS: readonly WavesLayer[] = [
 		scaleY: 0.92,
 		alpha: 1.0,
 		fillKind: "page",
-		strokeAlpha: 0.18,
 		duration: 12,
 		delay: -8.8,
 		direction: -1,
@@ -182,18 +172,6 @@ function getWavePath(): Path2D | null {
 	return wavePath;
 }
 
-let waveCrestPath: Path2D | null | undefined;
-function getWaveCrestPath(): Path2D | null {
-	if (waveCrestPath === undefined) {
-		try {
-			waveCrestPath = new Path2D(WAVE_CREST_PATH_D);
-		} catch {
-			waveCrestPath = null;
-		}
-	}
-	return waveCrestPath;
-}
-
 // ---------------------------------------------------------------------------
 // WavesRenderer:预渲染条带 + 逐帧 blit
 // ---------------------------------------------------------------------------
@@ -271,7 +249,6 @@ export class WavesRenderer {
 		const w = Math.max(1, Math.ceil(WAVE_STRIP_W * this.sx));
 		const h = Math.max(1, Math.ceil(this.cssHeight * this.dpr));
 		const path = getWavePath();
-		const crestPath = getWaveCrestPath();
 		const yBottom = VIEWBOX.y + VIEWBOX.h;
 
 		this.strips = WAVE_LAYERS.map((layer) => {
@@ -291,18 +268,6 @@ export class WavesRenderer {
 				layer.fillKind === "primary" ? this.accentColor : this.fillColor;
 			c.globalAlpha = layer.alpha;
 			c.fill(path);
-
-			if (crestPath && layer.strokeAlpha > 0) {
-				c.save();
-				c.strokeStyle = this.accentColor;
-				c.globalAlpha = layer.strokeAlpha;
-				c.lineWidth = 0.85;
-				c.lineCap = "round";
-				c.shadowColor = this.accentColor;
-				c.shadowBlur = 6 * this.dpr;
-				c.stroke(crestPath);
-				c.restore();
-			}
 			return strip;
 		});
 	}

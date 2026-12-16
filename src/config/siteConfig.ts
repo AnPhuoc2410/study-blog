@@ -44,10 +44,10 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "Study Blog",
+	title: "An Phước",
 
 	// 站点副标题
-	subtitle: "Learning & Notes",
+	subtitle: "Study Blog",
 
 	// 站点 URL (origin only, subpath is handled by base)
 	site_url: "https://anphuoc2410.github.io",
@@ -91,12 +91,28 @@ export const siteConfig: SiteConfig = {
 	// 如果启用了OpenGraph图片功能，数组中需要包含png格式的favicon图标
 	favicon: [
 		{
-			// 图标文件路径
-			src: "/favicon/firefly-32.png",
-			// 可选，指定主题 'light' | 'dark'
-			// theme: "light",
-			// 可选，图标大小
-			// sizes: "32x32",
+			src: "/favicon/logo-dark-192.png",
+			theme: "dark",
+			sizes: "192x192",
+		},
+		{
+			src: "/favicon/logo-dark-32.png",
+			theme: "dark",
+			sizes: "32x32",
+		},
+		{
+			src: "/favicon/logo-light-192.png",
+			theme: "light",
+			sizes: "192x192",
+		},
+		{
+			src: "/favicon/logo-light-32.png",
+			theme: "light",
+			sizes: "32x32",
+		},
+		{
+			src: "/favicon/logo-dracula-180.png",
+			sizes: "180x180",
 		},
 	],
 
@@ -115,10 +131,10 @@ export const siteConfig: SiteConfig = {
 			type: "image",
 			value: "assets/images/logo/w-mono-light.png",
 			valueDark: "assets/images/logo/w-mono-dark.png",
-			alt: "Study Blog",
+			alt: "An Phước",
 		},
 		// 导航栏标题
-		title: "Study Blog",
+		title: "An Phước",
 		// 全宽导航栏，导航栏是否占满屏幕宽度
 		widthFull: false,
 		// 导航菜单对齐方式，left：左对齐，center：居中
