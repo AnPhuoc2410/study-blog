@@ -17,8 +17,12 @@
 export const VIEWBOX = { x: 0, y: 24, w: 150, h: 28 } as const;
 
 /** gentle-wave 路径(Path2D 支持 SVG path 语法) */
-export const WAVE_PATH_D =
+export const WAVE_PATH_D: string =
 	"M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v48h-352z";
+
+/** 波峰轮廓路径(不含底部闭合矩形，用于绘制霓虹高光描边) */
+export const WAVE_CREST_PATH_D: string =
+	"M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18";
 
 /** 路径局部 x 最小值(path 起点 x = -160) */
 export const WAVE_PATH_X_MIN: number = -160;
@@ -30,33 +34,72 @@ export const WAVE_X_MAX: number = WAVE_PATH_X_MAX + 48; // 240
 /** 条带宽度 = 波浪跨度(352 个 viewBox 单位) */
 export const WAVE_STRIP_W: number = WAVE_X_MAX - WAVE_X_MIN;
 
-/** 波浪层参数(透明度、垂直偏移、动画时长/延迟,与原 CSS 一致) */
+/** 波浪层参数(透明度、垂直偏移、振幅缩放、霓虹描边、动画时长/延迟与方向) */
 export interface WavesLayer {
 	/** `<use y>` 的 viewBox 垂直偏移 */
 	y: number;
-	/** 对应原 CSS 的 opacity-25/50/65/75 */
+	/** 围绕底边 y=52 的垂直振幅缩放 */
+	scaleY: number;
+	/** 填充透明度 */
 	alpha: number;
-	/** animation-duration */
+	/** 填充色来源："page" 为 --page-bg，"primary" 为 --primary */
+	fillKind: "page" | "primary";
+	/** 波峰霓虹描边透明度 */
+	strokeAlpha: number;
+	/** animation-duration (秒) */
 	duration: number;
-	/**
-	 * animation-delay:负数表示从循环中途开始。
-	 * 取值使四层起始相位均匀铺开(0 / 0.25 / 0.5 / 0.75),首帧即呈交错排列。
-	 * 时长取接近值(8/9/10/11s)以放慢相位漂移,让交错尽量保持更久;
-	 * (差速视差与永久交错本质矛盾,接近时长是两者的折中)
-	 */
+	/** animation-delay (负数表示从循环中途开始) */
 	delay: number;
+	/** 流动方向：1 向右，-1 向左 */
+	direction: 1 | -1;
 }
 
 export const WAVE_LAYERS: readonly WavesLayer[] = [
-	{ y: 0, alpha: 0.25, duration: 8, delay: 0 },
-	{ y: 3, alpha: 0.5, duration: 9, delay: -2.25 },
-	{ y: 5, alpha: 0.65, duration: 10, delay: -5 },
-	{ y: 7, alpha: 0.75, duration: 11, delay: -8.25 },
+	{
+		y: -2,
+		scaleY: 1.18,
+		alpha: 0.24,
+		fillKind: "primary",
+		strokeAlpha: 0.45,
+		duration: 14,
+		delay: 0,
+		direction: 1,
+	},
+	{
+		y: 1,
+		scaleY: 1.06,
+		alpha: 0.38,
+		fillKind: "page",
+		strokeAlpha: 0.6,
+		duration: 10,
+		delay: -3.2,
+		direction: -1,
+	},
+	{
+		y: 4,
+		scaleY: 1.0,
+		alpha: 0.68,
+		fillKind: "page",
+		strokeAlpha: 0.35,
+		duration: 8,
+		delay: -5.4,
+		direction: 1,
+	},
+	{
+		y: 7,
+		scaleY: 0.92,
+		alpha: 1.0,
+		fillKind: "page",
+		strokeAlpha: 0.18,
+		duration: 12,
+		delay: -8.8,
+		direction: -1,
+	},
 ];
 
-/** @keyframes wave 的位移范围(viewBox 用户单位) */
+/** @keyframes wave 的位移范围(viewBox 用户单位，176 单位整周期无缝循环) */
 export const TRANSLATE_FROM: number = -90;
-export const TRANSLATE_TO: number = 85;
+export const TRANSLATE_TO: number = 86;
 /** 动画缓动曲线,与原 CSS cubic-bezier(0.5, 0.5, 0.45, 0.5) 一致 */
 export const EASE = [0.5, 0.5, 0.45, 0.5] as const;
 
@@ -139,6 +182,18 @@ function getWavePath(): Path2D | null {
 	return wavePath;
 }
 
+let waveCrestPath: Path2D | null | undefined;
+function getWaveCrestPath(): Path2D | null {
+	if (waveCrestPath === undefined) {
+		try {
+			waveCrestPath = new Path2D(WAVE_CREST_PATH_D);
+		} catch {
+			waveCrestPath = null;
+		}
+	}
+	return waveCrestPath;
+}
+
 // ---------------------------------------------------------------------------
 // WavesRenderer:预渲染条带 + 逐帧 blit
 // ---------------------------------------------------------------------------
@@ -162,6 +217,7 @@ export class WavesRenderer {
 	private cssHeight: number;
 	private dpr: number;
 	private fillColor: string;
+	private accentColor: string;
 	/** 每 CSS 像素对应的 viewBox 单位数(viewBox 非等比拉伸) */
 	private sx = 1;
 	private sy = 1;
@@ -172,12 +228,14 @@ export class WavesRenderer {
 		cssHeight: number,
 		dpr: number,
 		fillColor: string,
+		accentColor: string = fillColor,
 	) {
 		this.ctx = ctx;
 		this.cssWidth = cssWidth;
 		this.cssHeight = cssHeight;
 		this.dpr = dpr;
 		this.fillColor = fillColor;
+		this.accentColor = accentColor;
 		this.updateScale();
 		this.buildStrips();
 	}
@@ -202,27 +260,49 @@ export class WavesRenderer {
 		this.buildStrips();
 	}
 
+	/** 同时更新页面背景色与霓虹主色并重建条带 */
+	setColors(fillColor: string, accentColor: string): void {
+		this.fillColor = fillColor;
+		this.accentColor = accentColor;
+		this.buildStrips();
+	}
+
 	private buildStrips(): void {
 		const w = Math.max(1, Math.ceil(WAVE_STRIP_W * this.sx));
 		const h = Math.max(1, Math.ceil(this.cssHeight * this.dpr));
 		const path = getWavePath();
+		const crestPath = getWaveCrestPath();
+		const yBottom = VIEWBOX.y + VIEWBOX.h;
 
 		this.strips = WAVE_LAYERS.map((layer) => {
 			const strip = createCanvas(w, h);
 			const c = strip.getContext("2d");
 			if (!c || !path) return strip;
-			// 条带坐标:strip px x = (viewBox x + 160) * sx,strip px y = (viewBox y - 24) * sy
+			// 围绕底边 y=52 进行振幅缩放，避免波浪底部离开容器底边
 			c.setTransform(
 				this.sx,
 				0,
 				0,
-				this.sy,
+				this.sy * layer.scaleY,
 				-WAVE_PATH_X_MIN * this.sx,
-				(layer.y - VIEWBOX.y) * this.sy,
+				(yBottom * (1 - layer.scaleY) + layer.y - VIEWBOX.y) * this.sy,
 			);
-			c.fillStyle = this.fillColor;
+			c.fillStyle =
+				layer.fillKind === "primary" ? this.accentColor : this.fillColor;
 			c.globalAlpha = layer.alpha;
 			c.fill(path);
+
+			if (crestPath && layer.strokeAlpha > 0) {
+				c.save();
+				c.strokeStyle = this.accentColor;
+				c.globalAlpha = layer.strokeAlpha;
+				c.lineWidth = 0.85;
+				c.lineCap = "round";
+				c.shadowColor = this.accentColor;
+				c.shadowBlur = 6 * this.dpr;
+				c.stroke(crestPath);
+				c.restore();
+			}
 			return strip;
 		});
 	}
@@ -241,13 +321,14 @@ export class WavesRenderer {
 			const strip = this.strips[i];
 			if (!strip) continue;
 			const layer = WAVE_LAYERS[i];
-			// t = τ - delay(与 CSS animation-delay 语义一致:负延迟 = 已播放 |delay| 秒)。
-			// 四层起始相位均匀铺开(0/0.25/0.5/0.75),首帧即交错,与静态占位 SVG 逐像素一致。
 			const t = (now - startTime) / 1000 - layer.delay;
-			// 负时间也正确归一到 [0,1):phase = t/duration - floor(t/duration)
 			const phase = t / layer.duration - Math.floor(t / layer.duration);
+			const eased = ease(phase);
+			const span = TRANSLATE_TO - TRANSLATE_FROM;
 			const offset =
-				TRANSLATE_FROM + (TRANSLATE_TO - TRANSLATE_FROM) * ease(phase);
+				layer.direction === 1
+					? TRANSLATE_FROM + span * eased
+					: TRANSLATE_TO - span * eased;
 			this.ctx.drawImage(strip, (offset + WAVE_X_MIN) * this.sx, 0);
 		}
 	}

@@ -12,10 +12,12 @@
 	// ===========================================================================
 	// 通用工具
 	// ===========================================================================
-	function readPageBg(): string {
-		return getComputedStyle(document.documentElement)
-			.getPropertyValue("--page-bg")
-			.trim();
+	function readThemeColors(): { fillColor: string; accentColor: string } {
+		const styles = getComputedStyle(document.documentElement);
+		const fillColor = styles.getPropertyValue("--page-bg").trim();
+		const accentColor =
+			styles.getPropertyValue("--primary").trim() || fillColor;
+		return { fillColor, accentColor };
 	}
 
 	// ===========================================================================
@@ -32,6 +34,7 @@
 		private reducedMotion = false;
 		private lastVisibilityHidden = document.hidden;
 		private lastFillColor = "";
+		private lastAccentColor = "";
 
 		private resizeObserver: ResizeObserver | null = null;
 		private resizeRafId: number | null = null;
@@ -81,7 +84,9 @@
 					"(prefers-reduced-motion: reduce)",
 				);
 				this.reducedMotion = this.reducedMotionQuery.matches;
-				this.lastFillColor = readPageBg();
+				const themeColors = readThemeColors();
+				this.lastFillColor = themeColors.fillColor;
+				this.lastAccentColor = themeColors.accentColor;
 				this.lastVisibilityHidden = document.hidden;
 
 				const { width, height, dpr } = this.measure();
@@ -124,6 +129,7 @@
 				height,
 				dpr,
 				this.lastFillColor,
+				this.lastAccentColor,
 			);
 			this.startTime = performance.now();
 		}
@@ -204,10 +210,16 @@
 		}
 
 		private syncThemeColor(): void {
-			const color = readPageBg();
-			if (color === this.lastFillColor) return;
-			this.lastFillColor = color;
-			this.renderer?.setFillColor(color);
+			const { fillColor, accentColor } = readThemeColors();
+			if (
+				fillColor === this.lastFillColor &&
+				accentColor === this.lastAccentColor
+			) {
+				return;
+			}
+			this.lastFillColor = fillColor;
+			this.lastAccentColor = accentColor;
+			this.renderer?.setColors(fillColor, accentColor);
 			if (this.reducedMotion) {
 				this.renderer?.draw(performance.now(), this.startTime);
 			}
