@@ -223,6 +223,16 @@ export type SiteConfig = {
 		language?: string; // 返回内容语言，如 vi-VN
 	};
 
+	// GitHub 个人项目配置（token 为机密，仅通过环境变量 GITHUB_TOKEN 提供）
+	projectsGithub?: {
+		enabled?: boolean; // 是否启用 GitHub GraphQL 拉取个人项目
+		username?: string; // GitHub 用户名
+		apiUrl?: string; // GitHub GraphQL API 地址
+		maxRepos?: number; // 最多展示的仓库数量（Pinned 优先）
+		exclude?: string[]; // 排除的仓库名或 owner/repo
+		includeForks?: boolean; // 是否包含 fork 仓库
+	};
+
 	// Bilibili 配置
 	bilibili?: {
 		uid?: string; // Bilibili 用户 UID

@@ -6,12 +6,11 @@ import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/pages/common.css";
-import { getSortedProjects } from "@/utils/content-utils";
+import { getUnifiedProjects } from "@/utils/github-projects";
 import {
 	getProjectStatusMeta,
 	PROJECT_STATUS_KEYS,
 } from "@/utils/projects-utils";
-import { getFileDirFromPath, removeFileExtension } from "@/utils/url-utils";
 import "@/styles/pages/card-grid.css";
 
 // 检查页面是否启用
@@ -22,18 +21,7 @@ if (!siteConfig.pages.projects) {
 const title = i18n(I18nKey.projects);
 const description = i18n(I18nKey.projectsDescription);
 
-const projects = await getSortedProjects();
-const projectMeta = projects.map((p) => ({
-	id: removeFileExtension(p.id),
-	title: p.data.title,
-	description: p.data.description,
-	image: p.data.image,
-	basePath: getFileDirFromPath(p.filePath || ""),
-	tags: p.data.tags,
-	published: p.data.published,
-	link: p.data.link,
-	status: p.data.status,
-}));
+const projectMeta = await getUnifiedProjects();
 
 // 筛选：显示全部已知状态（带图标）
 const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
@@ -63,12 +51,17 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 		<!-- 搜索 + 状态筛选（标题面板内，整行；搜索与筛选分两行） -->
 		<project-filter style="grid-column: 1 / -1">
 			<div class="relative mb-3">
+				<label for="project-search" class="sr-only">
+					{i18n(I18nKey.projectSearch)}
+				</label>
 				<Icon
 					name="material-symbols:search"
 					class="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 text-lg pointer-events-none"
+					aria-hidden="true"
 				/>
 				<input
-					type="text"
+					id="project-search"
+					type="search"
 					data-search
 					placeholder={i18n(I18nKey.projectSearch)}
 					class="w-full pl-10 pr-4 py-2 rounded-xl border border-(--line-divider) bg-transparent text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 focus:border-(--primary) focus:ring-1 focus:ring-(--primary) outline-none transition-all duration-200 text-sm"
@@ -76,7 +69,9 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 			</div>
 			<div class="flex flex-wrap items-center gap-2">
 				<button
+					type="button"
 					data-status="all"
+					aria-pressed="true"
 					class="category-pill px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200"
 					data-active
 				>
@@ -84,10 +79,12 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 				</button>
 				{statusFilters.map((s) => (
 					<button
+						type="button"
 						data-status={s.key}
+						aria-pressed="false"
 						class="category-pill px-3 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 inline-flex items-center gap-1.5"
 					>
-						{s.icon && <Icon name={s.icon} class="text-base" />}
+						{s.icon && <Icon name={s.icon} class="text-base" aria-hidden="true" />}
 						{s.label}
 					</button>
 				))}
@@ -98,7 +95,7 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 		<!-- 内容面板：项目卡片网格 -->
 		{projectMeta.length > 0 ? (
 			<div class="card-grid" style="--card-grid-min-width: 320px">
-				{projectMeta.map((p) => (
+				{projectMeta.map((p, index) => (
 					<ProjectCard
 						id={p.id}
 						title={p.title}
@@ -109,19 +106,25 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 						published={p.published}
 						link={p.link}
 						status={p.status}
+						github={p.github}
+						isLcp={index < 2}
 					/>
 				))}
 			</div>
 		) : (
 			<div class="card-base flex flex-col items-center justify-center py-16 text-neutral-400 dark:text-neutral-500">
-				<Icon name="material-symbols:rocket-launch" class="text-6xl mb-4 opacity-50" />
+				<Icon name="material-symbols:rocket-launch" class="text-6xl mb-4 opacity-50" aria-hidden="true" />
 				<p class="text-lg">{i18n(I18nKey.projectEmpty)}</p>
 			</div>
 		)}
 
 		<!-- 筛选无结果空态 -->
-		<div class="projects-empty hidden flex-col items-center justify-center py-12 text-neutral-400 dark:text-neutral-500">
-			<Icon name="material-symbols:search-off-rounded" class="text-4xl mb-3" />
+		<div
+			role="status"
+			aria-live="polite"
+			class="projects-empty hidden flex-col items-center justify-center py-12 text-neutral-400 dark:text-neutral-500"
+		>
+			<Icon name="material-symbols:search-off-rounded" class="text-4xl mb-3" aria-hidden="true" />
 			<div class="text-sm">{i18n(I18nKey.searchNoResults)}</div>
 		</div>
 	</section>
@@ -142,10 +145,12 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 					const button = e.target.closest("button");
 					if (!button) return;
 					this.selectedStatus = button.dataset.status;
-					this.querySelectorAll("button").forEach((b) =>
-						b.removeAttribute("data-active"),
-					);
+					this.querySelectorAll("button").forEach((b) => {
+						b.removeAttribute("data-active");
+						b.setAttribute("aria-pressed", "false");
+					});
 					button.setAttribute("data-active", "");
+					button.setAttribute("aria-pressed", "true");
 					this.applyFilters();
 				}
 				handleInput() {
@@ -163,6 +168,7 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 							this.selectedStatus === "all" ||
 							card.dataset.status === this.selectedStatus;
 						const tags = (card.dataset.tags || "").toLowerCase();
+						const language = (card.dataset.language || "").toLowerCase();
 						const title = (
 							card.querySelector(".post-card-title")?.textContent || ""
 						).toLowerCase();
@@ -173,7 +179,8 @@ const statusFilters = PROJECT_STATUS_KEYS.map((key) => {
 							!query ||
 							title.includes(query) ||
 							desc.includes(query) ||
-							tags.includes(query);
+							tags.includes(query) ||
+							language.includes(query);
 						if (statusMatch && searchMatch) {
 							card.style.display = "";
 							hasVisible = true;

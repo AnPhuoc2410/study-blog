@@ -4,6 +4,7 @@ import CoverImage from "@/components/common/CoverImage.astro";
 import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
+import type { GithubRepoStats } from "@/types/github-projects";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
 import { getProjectStatusMeta, resolveLinkIcon } from "@/utils/projects-utils";
 import { url } from "@/utils/url-utils";
@@ -18,6 +19,8 @@ interface Props {
 	published?: Date;
 	status?: string;
 	link?: { label: string; icon: string; value: string }[];
+	github?: GithubRepoStats;
+	isLcp?: boolean;
 }
 
 const {
@@ -30,6 +33,8 @@ const {
 	published,
 	status,
 	link = [],
+	github,
+	isLcp = false,
 } = Astro.props;
 
 const detailUrl = url(`/projects/${id}/`);
@@ -51,10 +56,11 @@ const coverClass = gridCoverFullWidth
 	: "project-card-image group relative block aspect-2/1 overflow-hidden mx-4 mt-4 rounded-xl";
 ---
 
-<div
+<article
   class="project-card post-card-wrapper card-base flex flex-col w-full rounded-(--radius-large) overflow-hidden relative"
   data-status={status || ""}
   data-tags={tags?.join(",") || ""}
+  data-language={github?.language || ""}
 >
   <!-- 封面（在上） -->
   <a href={detailUrl} aria-label={title} class={coverClass}>
@@ -65,10 +71,12 @@ const coverClass = gridCoverFullWidth
         alt={title}
         class="w-full h-full transition-transform duration-300 group-hover:scale-110"
         preview={false}
+        loading={isLcp ? "eager" : "lazy"}
+        fetchpriority={isLcp ? "high" : undefined}
       />
     ) : (
       <div class="w-full h-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-        <Icon name="material-symbols:rocket-launch" class="text-gray-400 text-6xl" />
+        <Icon name="material-symbols:rocket-launch" class="text-gray-400 text-6xl" aria-hidden="true" />
       </div>
     )}
     <!-- 悬浮：变暗 + 箭头（同文章列表网格模式） -->
@@ -77,14 +85,24 @@ const coverClass = gridCoverFullWidth
       <Icon
         name="material-symbols:chevron-right-rounded"
         class="transition opacity-0 scale-50 group-hover:opacity-100 group-hover:scale-100 text-white text-5xl"
+        aria-hidden="true"
       />
     </div>
+    <!-- Pinned 徽标覆盖在封面左上角 -->
+    {github?.pinned && (
+      <span
+        class="absolute top-3 left-3 z-30 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium backdrop-blur-md bg-(--primary)/90 text-white"
+      >
+        <Icon name="material-symbols:keep-rounded" class="text-sm" aria-hidden="true" />
+        {i18n(I18nKey.pinned)}
+      </span>
+    )}
     <!-- 状态徽标覆盖在封面右上角 -->
     {statusMeta && (
       <span
         class={`absolute top-3 right-3 z-30 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium backdrop-blur-md ${statusMeta.coverClassName}`}
       >
-        {statusMeta.icon && <Icon name={statusMeta.icon} class="text-sm" />}
+        {statusMeta.icon && <Icon name={statusMeta.icon} class="text-sm" aria-hidden="true" />}
         {statusMeta.label}
       </span>
     )}
@@ -104,7 +122,7 @@ const coverClass = gridCoverFullWidth
       {published && (
         <div class="flex items-center">
           <div class="meta-icon">
-            <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl" />
+            <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl" aria-hidden="true" />
           </div>
           <span class="text-50 text-sm font-medium">{formatDateToYYYYMMDD(published)}</span>
         </div>
@@ -112,7 +130,7 @@ const coverClass = gridCoverFullWidth
       {visibleTags.length > 0 && (
         <div class="flex items-center">
           <div class="meta-icon">
-            <Icon name="material-symbols:tag-rounded" class="text-xl" />
+            <Icon name="material-symbols:tag-rounded" class="text-xl" aria-hidden="true" />
           </div>
           <span class="flex flex-row flex-nowrap items-center">
             {visibleTags.map((tag, i) => (
@@ -132,9 +150,34 @@ const coverClass = gridCoverFullWidth
     </div>
 
     {description && (
-      <p class="description text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed mt-2" title={description}>
+      <p class="description text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2 leading-relaxed mt-2">
         {description}
       </p>
+    )}
+
+    {github && (
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 mt-2.5 text-xs text-neutral-500 dark:text-neutral-400">
+        {github.language && (
+          <span class="inline-flex items-center gap-1.5 font-medium">
+            <span
+              class="w-2.5 h-2.5 rounded-full inline-block shrink-0"
+              style={`background-color: ${github.languageColor || "var(--primary)"};`}
+              aria-hidden="true"
+            />
+            {github.language}
+          </span>
+        )}
+        <span class="inline-flex items-center gap-1">
+          <Icon name="material-symbols:star-rounded" class="text-sm text-amber-500" aria-hidden="true" />
+          {github.stars}
+          <span class="sr-only">stars</span>
+        </span>
+        <span class="inline-flex items-center gap-1">
+          <Icon name="fa7-solid:code-fork" class="text-xs" aria-hidden="true" />
+          {github.forks}
+          <span class="sr-only">forks</span>
+        </span>
+      </div>
     )}
 
     <!-- 底部：link 按钮 + 查看详情（右下角，底对齐不随描述高度） -->
@@ -149,7 +192,7 @@ const coverClass = gridCoverFullWidth
               class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-(--primary)/10 text-(--primary) hover:bg-(--primary)/20 transition-colors"
             >
               {resolvedIcon.kind === "icon" && (
-                <Icon name={resolvedIcon.value} class="text-sm" />
+                <Icon name={resolvedIcon.value} class="text-sm" aria-hidden="true" />
               )}
               {resolvedIcon.kind === "image" && (
                 <img
@@ -161,7 +204,7 @@ const coverClass = gridCoverFullWidth
                 />
               )}
               {resolvedIcon.kind === "letter" && (
-                <span class="text-sm font-bold">{resolvedIcon.value}</span>
+                <span class="text-sm font-bold" aria-hidden="true">{resolvedIcon.value}</span>
               )}
               {r.label}
             </a>
@@ -172,8 +215,9 @@ const coverClass = gridCoverFullWidth
           class="inline-flex items-center gap-1 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-(--primary) transition-colors ml-auto"
         >
           {i18n(I18nKey.projectDetails)}
-          <Icon name="material-symbols:chevron-right-rounded" class="text-sm" />
+          <span class="sr-only"> — {title}</span>
+          <Icon name="material-symbols:chevron-right-rounded" class="text-sm" aria-hidden="true" />
         </a>
       </div>
   </div>
-</div>
+</article>

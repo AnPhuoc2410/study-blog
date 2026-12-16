@@ -336,6 +336,17 @@ export const siteConfig: SiteConfig = {
 		language: "vi-VN",
 	},
 
+	// ── GitHub 个人项目配置 ──────────────────────────────────
+	// Token 不放在这里，请设置环境变量 GITHUB_TOKEN
+	projectsGithub: {
+		enabled: true,
+		username: "AnPhuoc2410",
+		apiUrl: "https://api.github.com/graphql",
+		maxRepos: 12,
+		exclude: ["AnPhuoc2410"],
+		includeForks: false,
+	},
+
 	// ── 图像优化配置 ──────────────────────────────────
 	// 图像优化压缩只保留avif或webp
 	// 响应式图像是为在不同设备上提高性能而调整的图像。这些图像可以调整大小以适应其容器，并且可以根据访问者的屏幕尺寸和分辨率以不同的大小提供。

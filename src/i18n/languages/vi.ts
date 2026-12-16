@@ -103,6 +103,7 @@ export const vi: Translation = {
 	[Key.projectStatusDeveloping]: "Đang phát triển",
 	[Key.projectStatusPublished]: "Đã phát hành",
 	[Key.projectStatusArchived]: "Đã lưu trữ",
+	[Key.projectNoReadme]: "Kho lưu trữ này chưa có tệp README.",
 	[Key.guestbook]: "Sổ lưu bút",
 	[Key.guestbookDescription]:
 		"Chào mừng bạn ghé chơi, hãy để lại lời nhắn hoặc góp ý nhé",

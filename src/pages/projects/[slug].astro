@@ -7,19 +7,16 @@ import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
-import { getSortedProjects } from "@/utils/content-utils";
+import type { UnifiedProjectItem } from "@/types/github-projects";
 import { formatDateToYYYYMMDD } from "@/utils/date-utils";
+import { getUnifiedProjects } from "@/utils/github-projects";
 import {
 	getProjectStatusMeta,
 	resolveLinkIcon,
 	resolveProjectImage,
 	resolveProjectImageAbsolute,
 } from "@/utils/projects-utils";
-import {
-	getFileDirFromPath,
-	removeFileExtension,
-	url,
-} from "@/utils/url-utils";
+import { url } from "@/utils/url-utils";
 
 // 检查页面是否启用
 if (!siteConfig.pages.projects) {
@@ -27,30 +24,36 @@ if (!siteConfig.pages.projects) {
 }
 
 export async function getStaticPaths() {
-	const projects = await getSortedProjects();
-	return projects.map((entry) => ({
-		params: { slug: removeFileExtension(entry.id) },
-		props: { entry },
+	const projects = await getUnifiedProjects();
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: { project },
 	}));
 }
 
-const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
+interface Props {
+	project: UnifiedProjectItem;
+}
 
-const { title, description, published, tags, link, status } = entry.data;
+const { project } = Astro.props;
+const renderedMarkdown = project.markdownEntry
+	? await render(project.markdownEntry)
+	: null;
+const Content = renderedMarkdown?.Content;
+const headings = renderedMarkdown?.headings ?? project.readmeHeadings ?? [];
+
+const { title, description, published, tags, link, status, github } = project;
+const entryFilePath = project.markdownEntry?.filePath;
 
 // OG 元数据用绝对 URL；页面内封面由 <CoverImage> 用原始 src + basePath 解析（同文章页）
-const coverOg = await resolveProjectImageAbsolute(
-	entry.data.image,
-	entry.filePath,
-);
+const coverOg = await resolveProjectImageAbsolute(project.image, entryFilePath);
 // 灯箱用的同源可加载 URL（本地调试不指向远程域名）
 const coverLightboxSrc = await resolveProjectImage(
-	entry.data.image,
-	entry.filePath,
+	project.image,
+	entryFilePath,
 );
 // 封面 basePath：封面本体走 <CoverImage>（astro:assets 才会真正产出资源）
-const coverBasePath = getFileDirFromPath(entry.filePath || "");
+const coverBasePath = project.basePath;
 
 // 状态元数据（标准 key → 本地化 + 配色）
 const statusMeta = status ? getProjectStatusMeta(status) : null;
@@ -62,7 +65,7 @@ const visibleTags = tags || [];
 <MainGridLayout
   title={title}
   description={description || title}
-  lang={entry.data.lang || undefined}
+  lang={project.lang || undefined}
   setOGTypeArticle={true}
   headings={headings}
   postCoverImage={coverOg}
@@ -97,11 +100,11 @@ const visibleTags = tags || [];
           )}
         </div>
 
-        <!-- 日期 + 标签-->
+        <!-- 日期 + 标签 + GitHub 统计-->
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3">
           <div class="flex items-center">
             <div class="meta-icon">
-              <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl" />
+              <Icon name="material-symbols:calendar-today-outline-rounded" class="text-xl" aria-hidden="true" />
             </div>
             <time datetime={published.toISOString()} class="text-50 text-sm font-medium">
               {formatDateToYYYYMMDD(published)}
@@ -110,7 +113,7 @@ const visibleTags = tags || [];
           {visibleTags.length > 0 && (
             <div class="flex items-center">
               <div class="meta-icon">
-                <Icon name="material-symbols:tag-rounded" class="text-xl" />
+                <Icon name="material-symbols:tag-rounded" class="text-xl" aria-hidden="true" />
               </div>
               <span class="flex flex-wrap items-center">
                 {visibleTags.map((tag, i) => (
@@ -125,6 +128,37 @@ const visibleTags = tags || [];
             </div>
           )}
         </div>
+
+        {github && (
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-sm text-neutral-600 dark:text-neutral-300">
+            {github.pinned && (
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-(--primary)/15 text-(--primary)">
+                <Icon name="material-symbols:keep-rounded" class="text-sm" aria-hidden="true" />
+                {i18n(I18nKey.pinned)}
+              </span>
+            )}
+            {github.language && (
+              <span class="inline-flex items-center gap-1.5 font-medium">
+                <span
+                  class="w-2.5 h-2.5 rounded-full inline-block shrink-0"
+                  style={`background-color: ${github.languageColor || "var(--primary)"};`}
+                  aria-hidden="true"
+                />
+                {github.language}
+              </span>
+            )}
+            <span class="inline-flex items-center gap-1">
+              <Icon name="material-symbols:star-rounded" class="text-base text-amber-500" aria-hidden="true" />
+              {github.stars}
+              <span class="sr-only">stars</span>
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <Icon name="fa7-solid:code-fork" class="text-xs" aria-hidden="true" />
+              {github.forks}
+              <span class="sr-only">forks</span>
+            </span>
+          </div>
+        )}
 
         {description && (
           <p class="mt-2 text-neutral-600 dark:text-neutral-400 leading-relaxed line-clamp-4">
@@ -171,7 +205,7 @@ const visibleTags = tags || [];
         )}
 
         <!-- 封面（在元数据与链接下方，完整显示、灯箱放大；未配置则不显示） -->
-        {entry.data.image && (
+        {project.image && (
           <div class="mt-4">
             <div
               data-fancybox="project-cover"
@@ -180,11 +214,13 @@ const visibleTags = tags || [];
               class="relative block w-full cursor-pointer overflow-hidden rounded-xl"
             >
               <CoverImage
-                src={entry.data.image}
+                src={project.image}
                 basePath={coverBasePath}
                 alt={title}
                 class="w-full"
                 preview={false}
+                loading="eager"
+                fetchpriority="high"
                 naturalHeight
               />
             </div>
@@ -195,7 +231,15 @@ const visibleTags = tags || [];
       <!-- README 正文 -->
       <div data-pagefind-body>
         <Markdown class="mb-6 markdown-content">
-          <Content />
+          {Content ? (
+            <Content />
+          ) : project.readmeHtml ? (
+            <Fragment set:html={project.readmeHtml} />
+          ) : (
+            <p class="text-neutral-500 dark:text-neutral-400 italic">
+              {i18n(I18nKey.projectNoReadme)}
+            </p>
+          )}
         </Markdown>
       </div>
     </div>

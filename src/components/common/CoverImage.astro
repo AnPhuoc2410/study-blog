@@ -21,6 +21,7 @@ interface Props {
 	layout?: ResponsiveImageLayout;
 	formats?: ImageFormat[];
 	loading?: "lazy" | "eager";
+	fetchpriority?: "high" | "low";
 	apiUrls?: string[];
 	// 高度跟随图片本身宽高比（不裁上下，只裁两边），用于文章详情页封面
 	naturalHeight?: boolean;
@@ -36,6 +37,7 @@ const {
 	layout = "constrained",
 	formats = getImageFormats(),
 	loading = "lazy",
+	fetchpriority,
 	apiUrls = [],
 	naturalHeight = false,
 } = Astro.props;
@@ -112,6 +114,7 @@ const remoteReferrerPolicy =
 			class="w-full h-full"
 			position={position}
 			loading={loading}
+			fetchpriority={fetchpriority}
 			formats={formats}
 			quality={quality}
 			layout={layout}
@@ -132,6 +135,7 @@ const remoteReferrerPolicy =
 			class={imageClass}
 			style={imageStyle}
 			loading={loading}
+			fetchpriority={fetchpriority}
 			decoding="async"
 			data-cover-img
 			data-remote="true"
