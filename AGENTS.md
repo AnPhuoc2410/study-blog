@@ -40,34 +40,53 @@ Use the routing rules below so overlapping skills do not conflict and multi-skil
 ### Default Workflows (Auto-Applied)
 
 - **Writing a new blog post** (e.g. "write a blog post about…", "viết bài blog về…"):
-  1. **Structure & Template:** Pick the matching blueprint from `.agents/skills/blog/templates/` (e.g. `tutorial.md`, `how-to-guide.md`, `comparison.md`, `product-review.md`, `listicle.md`, `case-study.md`, `pillar-page.md`, `thought-leadership.md`) and consult `.agents/skills/blog/references/content-rules.md` as guidance. Match existing Firefly post frontmatter in `src/content/posts/`. **Important:** `.agents/skills/blog` is installed standalone without sibling sub-skills (`blog-write`, etc.) or `claude-blog` Python scripts (`blog_preflight.py`, `blog_render.py`, `load_untrusted_root.py`), so use its `templates/` and `references/` directly and never fail or block on missing scripts/sub-skills.
-  2. **Prose & Voice Pass (required):** Run a `humanizer` pass on the drafted prose to remove AI tells, filler, and robotic phrasing while preserving facts, code blocks, links, and YAML frontmatter.
-  3. **Visuals (when helpful):** When explaining architectures, algorithms, workflows, data flows, or comparisons where a visual clarifies more than text, create an editorial SVG/HTML diagram with `diagram-design` instead of generic Mermaid.
-  4. **On-Page & AI-Search Polish:** Apply lightweight on-page checks from `seo-audit` (title, meta description, H1→H2→H3 hierarchy, image alt text, internal links) and clear answer-first takeaways from `ai-seo`.
+  1. **Research & Fact-Check:** When the topic needs current docs, specs, benchmarks, or context beyond the user's rough notes, use **Parallel MCP** (`parallel_parallel-search`: `web_search`, `web_fetch`) guided by `deep-research`. Before finalizing, verify numbers, product specs, software versions, and technical claims with `fact-checker`.
+  2. **Structure & Template:** Pick the matching blueprint from `.agents/skills/blog/templates/` (e.g. `tutorial.md`, `how-to-guide.md`, `comparison.md`, `product-review.md`, `listicle.md`, `case-study.md`, `pillar-page.md`, `thought-leadership.md`) and consult `.agents/skills/blog/references/content-rules.md` as guidance. Match existing Firefly post frontmatter in `src/content/posts/`. **Important:** `.agents/skills/blog` is installed standalone without sibling sub-skills (`blog-write`, etc.) or `claude-blog` Python scripts (`blog_preflight.py`, `blog_render.py`, `load_untrusted_root.py`), so use its `templates/` and `references/` directly and never fail or block on missing scripts/sub-skills.
+  3. **Voice, Vietnamese Craft & Storytelling (required):**
+     - Read `.agents/voice-profile.md` first and select **Mode A (Tech/Study)** or **Mode B (Gear/Personal Story)**.
+     - Apply `vietnamese-tech-writing` for natural Vietnamese technical prose (no translationese) and `data-storytelling` when turning specs, benchmarks, or comparisons into an engaging narrative.
+     - Run a final `humanizer` pass on the drafted prose to strip remaining AI tells, filler, and robotic phrasing while preserving facts, code blocks, links, and YAML frontmatter.
+  4. **Visuals & Interactive Media (when helpful):**
+     - Architecture, algorithm, workflow, or comparison diagrams → `diagram-design` (editorial HTML/SVG instead of generic Mermaid).
+     - Study summary infographics → `baoyu-infographic` (use built-in `image-generator` to render if external CLI/API is not configured).
+     - Cohesive cover / thumbnail matching Dracula Purple (`hue: 275`) → `baoyu-cover-image` + built-in `image-generator` when a new cover image is needed.
+     - Interactive visualizers or widgets inside posts (e.g. DSA, System Design, React demos) → `svelte-core-bestpractices` (Svelte 5 island components).
+  5. **SEO, AI Search & Schema Polish:** Apply lightweight on-page checks from `seo-audit` (title, meta description, H1→H2→H3 hierarchy, image alt text, internal links), extractable answer-first takeaways from `ai-seo`, and structured JSON-LD conventions from `schema` (`BlogPosting`, `Review`, `BreadcrumbList`, `Series`) when adding or auditing structured data.
 - **Revising or polishing an existing post:**
-  - Natural voice / remove AI phrasing → `humanizer`
+  - Natural voice / remove AI phrasing → `.agents/voice-profile.md` + `vietnamese-tech-writing` + `humanizer`
+  - Verify outdated specs, versions, or claims → **Parallel MCP** + `fact-checker`
   - Line-by-line documentation style audit (`file:line`) → `writing-guidelines`
   - Technical/on-page Google SEO diagnosis → `seo-audit`
   - AI search citation & extractability optimization (ChatGPT, Perplexity, AI Overviews) → `ai-seo`
+  - Structured data / rich results (JSON-LD) → `schema`
 - **Designing or improving blog UI:**
   1. Check `modern-web-guidance` first for modern HTML/CSS/client-side web APIs.
-  2. Use `impeccable` as the **primary** UI design and polish skill (use `Read` mode for article/blog reading layouts; use sub-playbooks like `typeset`, `layout`, `polish`, `animate`, `critique`, `audit`). Do not load `frontend-design` in parallel with `impeccable` for the same task unless the user explicitly requests `frontend-design`.
+  2. Use `impeccable` as the **primary** UI design and polish skill (use `Read` mode for article/blog reading layouts; use sub-playbooks like `typeset`, `layout`, `polish`, `animate`, `critique`, `audit`). Do not load `frontend-design` in parallel with `impeccable` for the same task unless the user explicitly requests `frontend-design`. Use `svelte-core-bestpractices` when authoring or refactoring `.svelte` islands.
   3. Run `web-design-guidelines` after UI edits to audit accessibility, contrast, responsiveness, and interface polish.
   4. Verify rendered UI changes visually with `agent-browser` (or available browser tooling) against the local dev/preview server.
 
 ### Skill Responsibility Matrix (No Overlap)
 
-| Skill | Primary Role | Do NOT Use For / Conflict Guard |
+| Skill / Asset | Primary Role | Do NOT Use For / Conflict Guard |
 |---|---|---|
+| `deep-research` + **Parallel MCP** | Multi-source web/docs research with source credibility checks before drafting. | Do not skip citing sources; defer final claim verification to `fact-checker`. |
+| `fact-checker` | Verifying technical specs, benchmarks, versions, prices, and factual claims pre-publish. | Verification only; do not rewrite the author's personal voice or opinions. |
 | `blog` | Source of 12 post structural templates (`templates/`) and editorial references (`references/`). | Do not invoke missing `/blog` sibling sub-skills or Python preflight/render scripts; defer SEO/AI-SEO/humanizing execution to the dedicated skills below. |
 | `content-strategy` | Topic ideation, editorial calendars, topic clusters, deciding what to write next. | Do not use for drafting full articles or UI copy. |
-| `humanizer` | Final prose editing pass to make blog posts sound natural and human (removes AI tells). | Do not use for structural SEO audits or altering code/frontmatter/facts. |
+| `.agents/voice-profile.md` | An Phước's personal voice rules (Mode A Tech/Study vs Mode B Gear/Story) and Firefly frontmatter conventions. | Always loaded for blog posts; takes precedence over generic tone defaults. |
+| `vietnamese-tech-writing` | Natural Vietnamese technical writing (proper IT term retention, zero translationese). | Language/clarity craft for Vietnamese; defer English/general AI-tell scrubbing to `humanizer`. |
+| `data-storytelling` | Turning benchmarks, spec tables, and comparisons into compelling narrative arcs. | Narrative framing for data/comparisons; do not fabricate data. |
+| `humanizer` | Final prose editing pass to remove AI tells and robotic rhythm. | Do not use for structural SEO audits or altering code/frontmatter/facts. |
 | `writing-guidelines` | Strict documentation/prose compliance review outputting `file:line` findings. | Do not use for drafting new blog posts or casual tone rewriting (use `humanizer`). |
 | `copywriting` | Conversion & page copy (homepage, about page, hero headlines, CTAs, landing sections). | Do not use for long-form educational/review blog articles. |
 | `doc-coauthoring` | Interactive multi-stage co-authoring for technical specs, RFCs, proposals, and decision docs. | Do not auto-trigger for normal blog posts unless the user explicitly asks to co-author step-by-step. |
-| `seo-audit` | Traditional technical & on-page Google SEO (indexing, meta tags, headings, CWV, canonicals, internal links). | Defer AI citation / GEO / AEO questions to `ai-seo`. |
-| `ai-seo` | AI search visibility & citations (Google AI Overviews, ChatGPT, Perplexity, GEO/AEO, `llms.txt`). | Defer traditional crawl/index/technical SEO audits to `seo-audit`. |
+| `seo-audit` | Traditional technical & on-page Google SEO (indexing, meta tags, headings, CWV, canonicals, internal links). | Defer AI citation / GEO / AEO to `ai-seo` and JSON-LD markup to `schema`. |
+| `ai-seo` | AI search visibility & citations (Google AI Overviews, ChatGPT, Perplexity, GEO/AEO, `llms.txt`). | Defer traditional technical SEO audits to `seo-audit` and JSON-LD to `schema`. |
+| `schema` | JSON-LD structured data (`BlogPosting`, `Article`, `Review`, `BreadcrumbList`, `FAQPage`) for rich snippets & CTR. | Structured data only; defer broader SEO audits to `seo-audit`. |
 | `diagram-design` | Editorial HTML/SVG diagrams (54 visual types) embedded in posts or docs. | Do not use when a simple table, bullet list, or short paragraph is clearer. |
+| `baoyu-infographic` | Visual summary infographics for study/comparison posts (pair with built-in `image-generator` when rendering). | Infographics only; use `diagram-design` for clean inline technical SVG diagrams. |
+| `baoyu-cover-image` | Cohesive cover/thumbnail art direction & prompts matching blog branding (pair with built-in `image-generator`). | Cover/hero artwork only; do not use for technical diagrams. |
+| `svelte-core-bestpractices` | Svelte 5 best practices for interactive blog demos and Firefly Svelte islands. | Svelte component code only; defer visual direction to `impeccable`. |
 | `impeccable` | Primary UI/UX design, redesign, typography, layout, animation, critique, and polish (`Read` mode for blog articles). | Primary over `frontend-design` so design directives do not collide. |
 | `frontend-design` | Fallback / standalone aesthetic direction for greenfield visual concepts. | Skip when `impeccable` is already active unless explicitly requested by the user. |
 | `web-design-guidelines` | Post-implementation UI code compliance audit (accessibility, UX, interface guidelines). | Audit/review only; use `impeccable` to plan and build visual changes. |

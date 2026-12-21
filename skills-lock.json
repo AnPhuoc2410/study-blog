@@ -13,6 +13,20 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "baoyu-cover-image": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "e5808121a0484ad7c07ad5a61ed1bc3b5081ae0b55cee6f5a777840aa754e4d2",
+      "skillPath": "skills/baoyu-cover-image/SKILL.md",
+      "source": "JimLiu/baoyu-skills",
+      "sourceType": "github"
+    },
+    "baoyu-infographic": {
+      "commit": "bf1ff076e25f8da4a339eb1c8cf03361fea5ea4c",
+      "computedHash": "06e741635ae2f5db7133b69eeea0af1583436e2be364e6e6afc8b20dc9f74ce4",
+      "skillPath": "skills/baoyu-infographic/SKILL.md",
+      "source": "JimLiu/baoyu-skills",
+      "sourceType": "github"
+    },
     "blog": {
       "commit": "c513e548d083446c50807536ca6bdf907c127ce1",
       "computedHash": "18d200be8925e62d3d43eada7ae21cdbb179e2aac0a59fb8c35d0e5a00a44f7a",
@@ -34,6 +48,20 @@
       "source": "coreyhaines31/marketingskills",
       "sourceType": "github"
     },
+    "data-storytelling": {
+      "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+      "computedHash": "ddf010accb6f29bb6c751f216b6423af74d20c025b4188762d25c1e71081af01",
+      "skillPath": "plugins/business-analytics/skills/data-storytelling/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "deep-research": {
+      "commit": "f2f2c0fa4e7617ca84c86b63f4bb40f77a746933",
+      "computedHash": "2a7d4d092bb58c3add869b87a91f2b1fa82d497214677382d686189efa383bfc",
+      "skillPath": "SKILL.md",
+      "source": "199-biotechnologies/claude-deep-research-skill",
+      "sourceType": "github"
+    },
     "diagram-design": {
       "commit": "95425ddeaa260935288e498ac36f1a8a7cbd90e6",
       "computedHash": "410524d876fe4b2c26443ce523d23cf5bffa500a49f9ec840de7d527d343f36a",
@@ -46,6 +74,13 @@
       "computedHash": "d32facc16a25b47a21a90e79c1e6c072d342a9e41b595b58b86f869ff33ccc26",
       "skillPath": "skills/doc-coauthoring/SKILL.md",
       "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "fact-checker": {
+      "commit": "8802bc12d48733bace396b2e4ceba8945a87e7a1",
+      "computedHash": "0ab0c8699b9d234a91e654be4c97b1a68f05fea66497cc381cc24df615646dca",
+      "skillPath": "fact-checker/SKILL.md",
+      "source": "daymade/claude-code-skills",
       "sourceType": "github"
     },
     "find-skills": {
@@ -80,11 +115,32 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "schema": {
+      "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
     "seo-audit": {
       "commit": "90606af73c0848bc7d86e011a2e305c83961e0b3",
       "computedHash": "387228e77445bde085ab9ed4041283af5209c412ad7e594f6b49cef4084d68ea",
       "skillPath": "skills/seo-audit/SKILL.md",
       "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "svelte-core-bestpractices": {
+      "commit": "32e081d9b0e5f444bbdfda1cdad6a67a57275692",
+      "computedHash": "32070b91f54f92dba3f6e1739d82bf944c14e7a4a75cfe609a59bf1117c34338",
+      "skillPath": "tools/skills/svelte-core-bestpractices/SKILL.md",
+      "source": "sveltejs/ai-tools",
+      "sourceType": "github"
+    },
+    "vietnamese-tech-writing": {
+      "commit": "7002e83ae29f3bece98e3e68f410969852d4b2e9",
+      "computedHash": "0d1a874495844fde9b502b92bf145bad09e272fbacadbf936bde70d163016543",
+      "skillPath": "skills/vietnamese-tech-writing/SKILL.md",
+      "source": "trussary/vietnamese-language-skill",
       "sourceType": "github"
     },
     "web-design-guidelines": {
