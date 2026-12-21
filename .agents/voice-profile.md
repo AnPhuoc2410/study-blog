@@ -69,18 +69,51 @@ Apply alongside `vietnamese-tech-writing` and `humanizer`:
 
 ## 4. Từ Điển Slang / Trend MXH
 
-### Quy tắc liều lượng
-- **Mode B (Gear / Story):** Tối đa 2–4 cụm trend/bài, đặt ở chỗ kể cảm xúc hoặc chốt ý — không nhồi nhét mọi đoạn.
-- **Mode A (Tech / Study):** Giữ chuyên môn là chính; chỉ chêm tối đa 1–2 cụm rất nhẹ ở mở bài hoặc ví dụ minh họa cho đỡ khô.
+*Nguồn tham khảo cập nhật (2026-12-21): [Tổng hợp câu nói trend, từ vựng trend Gen Z — FPT](https://fpt.vn/tin-tuc/cau-noi-trend-15641.html) (đã lọc bỏ các câu thả thính/tình cảm không hợp blog Tech & Gear).*
 
-### Danh sách đang dùng (Active)
-| Từ / Cụm từ | Sắc thái / Khi nào dùng | Ví dụ chuẩn chất An Phước |
-|---|---|---|
-| `over hợp` | Rất hợp với góc setup / nhu cầu | "Đặt cặp MR3 lên bàn 1m2 nhìn **over hợp**." |
-| `kiếp nạn` | Tình huống xui xẻo / bug oái oăm | "Trải qua **kiếp nạn** thứ 82 với lỗi LazyInitializationException." |
-| `vô tri` | Thứ gì đó hài hước, thừa thãi hoặc đơn giản đến buồn cười | "Nút này nhìn tưởng **vô tri** mà map phím xong lại nghiện." |
-| `đỉnh nóc` / `hết nước chấm` | Khen mạnh khi thứ gì đó quá ngon trong tầm giá | "Săn được giá 1tr3 nguyên seal thì đúng **hết nước chấm**." |
-| `xu cà na` | Xui nhẹ, hụt kèo | "Canh sale 0h mà rớt mạng đúng lúc bấm thanh toán, quá **xu cà na**." |
+### Quy tắc liều lượng
+- **Mode B (Gear / Story):** Tối đa 2–4 cụm trend/bài, đặt ở chỗ mở bài, phản ứng cảm xúc hoặc chốt ý — không nhồi nhét mọi đoạn.
+- **Mode A (Tech / Study):** Giữ chuyên môn là chính; chỉ chêm tối đa 1–2 cụm rất nhẹ ở mở bài, ví dụ minh họa hoặc callout cho đỡ khô (ưu tiên các từ có gắn thẻ `Mode A/B`).
+
+### 4.1 Slang phổ biến & Google Trends 2026
+| Từ / Cụm từ | Phù hợp | Sắc thái / Khi nào dùng | Ví dụ chuẩn chất An Phước |
+|---|---|---|---|
+| `over hợp` | Mode B | Rất hợp với góc setup / nhu cầu | "Đặt cặp MR3 lên bàn 1m2 nhìn **over hợp**." |
+| `kiếp nạn` | Mode A/B | Tình huống xui xẻo / bug oái oăm | "Trải qua **kiếp nạn** thứ 82 với lỗi `LazyInitializationException`." |
+| `vô tri` | Mode B | Thứ gì đó hài hước, thừa thãi hoặc đơn giản đến buồn cười | "Cặp nút phụ nhìn tưởng **vô tri** mà map phím xong lại nghiện." |
+| `đỉnh nóc` / `hết nước chấm` | Mode B | Khen mạnh khi thứ gì đó quá ngon trong tầm giá | "Săn được giá 1tr3 nguyên seal thì đúng **hết nước chấm**." |
+| `xu cà na` | Mode B | Xui nhẹ, hụt kèo | "Canh sale 0h mà rớt mạng đúng lúc bấm thanh toán, quá **xu cà na**." |
+| `peak` | Mode A/B | Khen điều gì đó xuất sắc, đạt đỉnh cao | "Cơ chế back-off của `@ConditionalOnMissingBean` trong Spring Boot đúng là **peak** thiết kế." |
+| `FOMO` | Mode A/B | Sợ bỏ lỡ xu hướng, công nghệ mới hoặc deal sale | "Đừng vì **FOMO** microservices mà chia nhỏ hệ thống khi team mới có 3 người." |
+| `ủ tê` | Mode A/B | Đã quá quen / chai lì với trải nghiệm mệt mỏi (bug, deadline, canh sale hụt) | "Fix bug N+1 query nguyên tuần đến mức **ủ tê** luôn rồi." |
+| `khê` | Mode A/B | Tình huống khó xử, trớ trêu, oái oăm | "Đổi TTL cache xong quên thêm jitter, đúng 0h DB sập hàng loạt — ca này **khê** thật." |
+| `manifest` | Mode B | Kỳ vọng, gửi tín hiệu tích cực tới mục tiêu | "**Manifest** đợt sale ngày đôi này có mã giảm sâu cho anh em." |
+| `move on` | Mode A/B | Buông bỏ lựa chọn/công nghệ cũ để chuyển sang hướng mới | "Dùng quen phím cơ trên tay cầm rồi thì rất khó **move on** quay lại cao su thường." |
+| `suộc` | Mode B | Cách gọi vui của `source` (nguồn ảnh/tài liệu) | "Mình để sẵn **suộc** ảnh so sánh và link thông số ở cuối bài." |
+| `farm aura` | Mode B | Tạo khoảnh khắc ngầu, tăng thần thái cho góc setup / sản phẩm | "Đặt Vader 5 Pro lên dock sạc LED matrix là góc bàn PC **farm aura** hẳn." |
+| `bá khí` | Mode B | Ngoại hình / thiết kế hầm hố, uy lực | "Phối màu đen nhám viền vàng gold nhìn rất **bá khí**." |
+| `dự án ma` | Mode A/B | Kế hoạch hứa hẹn mãi chưa làm / side project bỏ dở | "Series viết blog về System Design suýt nữa thành **dự án ma** nếu mình không ép lịch đăng." |
+
+### 4.2 Trend Bóng Đá (Threads / TikTok cuối 2026)
+| Từ / Cụm từ | Phù hợp | Sắc thái / Khi nào dùng | Ví dụ chuẩn chất An Phước |
+|---|---|---|---|
+| `check VAR` | Mode A/B | Yêu cầu kiểm chứng kỹ lại thông số, benchmark hoặc claim chưa rõ | "Thấy shop quảng cáo độ trễ 1ms thì **pha này phải check VAR** bằng thực tế mới tin được." |
+| `phản lưới nhà` | Mode A/B | Tự làm điều gây bất lợi cho chính hệ thống / bản thân | "Cache luôn cả dữ liệu không tồn tại mà không đặt TTL ngắn là tự **phản lưới nhà**." |
+| `cho ngồi dự bị` | Mode A/B | Tạm gác một mẫu sản phẩm / giải pháp kém ấn tượng hơn | "Thiếu Bluetooth 5.4 khiến MR4 đành **ngồi dự bị** với nhu cầu nằm giường nghe nhạc." |
+| `thẻ đỏ` | Mode A/B | Cảnh báo nghiêm trọng / điểm trừ không thể chấp nhận | "Shop giục chuyển khoản cọc trước, né đồng kiểm thì rút ngay **thẻ đỏ** quay xe luôn." |
+| `kiến tạo` | Mode A/B | Tạo tiền đề / cơ hội tốt cho bước tiếp theo | "Bộ lọc Bloom Filter đứng trước Redis **kiến tạo** cực tốt để chặn Cache Penetration." |
+| `mai lên tuyển` / `mai đá chính` | Mode B | Khen sản phẩm / tính năng thể hiện quá xuất sắc | "Ở tầm giá 1tr5 mà có đủ phím cơ, 4 motor rung lẫn cần chỉnh lực thì cho em nó **đá chính** góc PC luôn." |
+
+### 4.3 Câu Dẫn & Phản Ứng Bắt Trend (Mở bài / Chuyển ý)
+| Câu nói | Phù hợp | Khi nào dùng | Ví dụ chuẩn chất An Phước |
+|---|---|---|---|
+| `Không ai hỏi nhưng mình xin phép kể` | Mode B | Mở đầu bài kể chuyện / hành trình săn deal hài hước | "**Không ai hỏi nhưng mình xin phép kể** pha suýt mất cọc khi đi săn loa cũ." |
+| `Tới công chuyện rồi` | Mode A/B | Báo hiệu sắp có tình huống căng thẳng / bug nặng / biến lớn | "Traffic tăng gấp 10 đúng lúc hot key hết hạn TTL — **tới công chuyện rồi**." |
+| `Ủa alo?` | Mode B | Ngạc nhiên, khó hiểu trước lỗi vô lý hoặc mức giá bất ngờ | "**Ủa alo?**, bật app lên thấy voucher trừ gần 500k thật luôn?" |
+| `Nghe cũng hợp lý, nhưng chưa hợp với mình` | Mode B | Từ chối nhẹ nhàng một tính năng/mẫu gear tốt nhưng không đúng gu | "Màn hình LCD trên Apex 5 **nghe cũng hợp lý, nhưng chưa hợp với mình** vì dễ đội giá." |
+| `Mình ổn, chỉ là hơi không ổn` | Mode B | Ngoài mặt bình tĩnh nhưng bên trong đang rối / đau ví | "Chốt đơn xong nhìn số dư tài khoản: **mình ổn, chỉ là hơi không ổn**." |
+| `Xin phép được bất lực` | Mode B | Tình huống cạn lời, không biết nói gì thêm | "Gặp bug chạy ở máy mình ngon ơ mà lên server lỗi thì **xin phép được bất lực**." |
+| `Đúng nhận, sai cãi` | Mode B | Chốt quan điểm cá nhân mang tính tranh luận vui với người đọc | "Tầm giá 1tr3 thì MR3 vô đối khoản đa năng — **đúng nhận, sai cãi** dưới phần bình luận nhé anh em." |
 
 ### Đã hết trend / Tránh dùng (Retired)
 - *(Khi từ nào cũ hoặc bạn muốn ngưng dùng, chuyển xuống đây để tránh lặp lại.)*
