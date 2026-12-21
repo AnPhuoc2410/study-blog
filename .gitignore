@@ -47,3 +47,7 @@ package/
 .codex*
 .claude
 .mimocode
+
+# Python
+__pycache__/
+*.py[cod]

@@ -222,3 +222,66 @@ body.wallpaper-transparent .custom-md {
   }
 }
 
+:root {
+  --dw-bg: #faf9fc;
+  --dw-surface: #ffffff;
+  --dw-surface-alt: #f3f0f9;
+  --dw-ink: #231e33;
+  --dw-muted: #524b69;
+  --dw-soft: #675e80;
+  --dw-border: rgba(35, 30, 51, 0.16);
+  --dw-border-strong: rgba(35, 30, 51, 0.34);
+  --dw-accent: #6d28d9;
+  --dw-accent-tint: rgba(109, 40, 217, 0.08);
+  --dw-link: #2563eb;
+  --dw-warn: #b45309;
+  --dw-warn-tint: rgba(180, 83, 9, 0.08);
+  --dw-danger: #be123c;
+  --dw-danger-tint: rgba(190, 18, 60, 0.08);
+}
+
+:root.dark {
+  --dw-bg: #1e1b29;
+  --dw-surface: #272336;
+  --dw-surface-alt: #2f2a42;
+  --dw-ink: #f2effa;
+  --dw-muted: #c2b9dc;
+  --dw-soft: #9e93bd;
+  --dw-border: rgba(242, 239, 250, 0.14);
+  --dw-border-strong: rgba(242, 239, 250, 0.32);
+  --dw-accent: #bd93f9;
+  --dw-accent-tint: rgba(189, 147, 249, 0.14);
+  --dw-link: #8be9fd;
+  --dw-warn: #ffb86c;
+  --dw-warn-tint: rgba(255, 184, 108, 0.12);
+  --dw-danger: #ff6e6e;
+  --dw-danger-tint: rgba(255, 110, 110, 0.12);
+}
+
+.custom-md figure.dw-diagram {
+  margin: 1.75rem 0;
+
+  .dw-diagram-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--dw-border);
+    border-radius: 0.75rem;
+    background: var(--dw-bg);
+    padding: 1rem;
+  }
+
+  .dw-diagram-scroll svg {
+    display: block;
+    margin: 0 auto;
+    height: auto;
+    max-width: none;
+  }
+
+  figcaption {
+    margin-top: 0.65rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--content-meta);
+  }
+}
+
