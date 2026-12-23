@@ -310,6 +310,53 @@ export const vi: Translation = {
 		"Đặt tmdb.listId trong src/config/siteConfig.ts và biến môi trường TMDB_READ_TOKEN.",
 	[Key.tmdbLastUpdated]: "Cập nhật lúc",
 
+	// Games
+	[Key.games]: "Game",
+	[Key.gamesSubtitle]:
+		"Thư viện game đã chơi, wishlist săn sale & theo dõi giá SteamDB",
+	[Key.gamesLastUpdated]: "Cập nhật lúc",
+	[Key.gamesNotConfigured]: "Chưa cấu hình danh sách game",
+	[Key.gamesNotConfiguredDesc]:
+		"Đặt games.steamId trong src/config/siteConfig.ts kèm STEAM_API_KEY, hoặc thêm game tay trong src/config/gamesConfig.ts.",
+	[Key.gamesFetchError]: "Không lấy được dữ liệu game",
+	[Key.gamesFetchErrorDesc]:
+		"Kiểm tra quyền riêng tư Steam (Game details Public), STEAM_API_KEY hoặc kết nối mạng rồi build lại.",
+	[Key.gamesEmpty]: "Chưa có game nào",
+	[Key.gamesEmptyReason]:
+		"Thư viện/wishlist Steam đang trống hoặc đã bị lọc hết trong gamesConfig.ts.",
+	[Key.gamesTabAll]: "Tất cả",
+	[Key.gamesTabPlaying]: "Đang chơi",
+	[Key.gamesTabOwned]: "Thư viện",
+	[Key.gamesTabWishlist]: "Wishlist",
+	[Key.gamesFilterOnSale]: "Đang giảm giá",
+	[Key.gamesSearchPlaceholder]: "Tìm tên game hoặc nền tảng...",
+	[Key.gamesSortPlaytime]: "Giờ chơi nhiều nhất",
+	[Key.gamesSortDiscount]: "Giảm giá sâu nhất",
+	[Key.gamesSortPrice]: "Giá thấp nhất",
+	[Key.gamesSortRating]: "Đánh giá cao nhất",
+	[Key.gamesNoResults]: "Không tìm thấy game phù hợp",
+	[Key.gamesStatusPlaying]: "Đang chơi",
+	[Key.gamesStatusCompleted]: "Đã phá đảo",
+	[Key.gamesStatusOwned]: "Đã sở hữu",
+	[Key.gamesStatusWishlist]: "Wishlist",
+	[Key.gamesStatusDropped]: "Tạm dừng",
+	[Key.gamesPlaytime]: "Giờ chơi",
+	[Key.gamesFree]: "Miễn phí",
+	[Key.gamesHistoricalLow]: "Thấp nhất lịch sử",
+	[Key.gamesCurrentBest]: "Giá tốt nhất hiện tại",
+	[Key.gamesWhereToBuy]: "Mua ở đâu",
+	[Key.gamesPriceHistory]: "Lịch sử giá",
+	[Key.gamesPriceHistoryEmpty]:
+		"Biểu đồ lịch sử giá cần ITAD_API_KEY. Bấm nút SteamDB bên dưới để xem đầy đủ lịch sử giá & lượng người chơi.",
+	[Key.gamesPersonalNote]: "Ghi chú cá nhân",
+	[Key.gamesOpenSteam]: "Steam Store",
+	[Key.gamesOpenSteamDbPrice]: "SteamDB Giá",
+	[Key.gamesOpenSteamDbCharts]: "SteamDB Charts",
+	[Key.gamesClose]: "Đóng",
+	[Key.gamesRange6M]: "6T",
+	[Key.gamesRange1Y]: "1N",
+	[Key.gamesRangeAll]: "Tất cả",
+
 	// Phân trang
 	[Key.paginationFirst]: "Đầu",
 	[Key.paginationPrev]: "Trước",

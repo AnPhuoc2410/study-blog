@@ -313,6 +313,53 @@ export const en: Translation = {
 		"Please configure tmdb.listId in src/config/siteConfig.ts and the TMDB_READ_TOKEN environment variable.",
 	[Key.tmdbLastUpdated]: "Data updated on",
 
+	// Games
+	[Key.games]: "Games",
+	[Key.gamesSubtitle]:
+		"Played library, wishlist, deals & SteamDB price tracking",
+	[Key.gamesLastUpdated]: "Data updated on",
+	[Key.gamesNotConfigured]: "Games not configured",
+	[Key.gamesNotConfiguredDesc]:
+		"Set games.steamId in src/config/siteConfig.ts with STEAM_API_KEY, or add entries in src/config/gamesConfig.ts.",
+	[Key.gamesFetchError]: "Failed to fetch game data",
+	[Key.gamesFetchErrorDesc]:
+		"Check your Steam privacy settings, STEAM_API_KEY, or network connection and try rebuilding.",
+	[Key.gamesEmpty]: "No games found",
+	[Key.gamesEmptyReason]:
+		"Your Steam library/wishlist is empty or filtered out by gamesConfig.ts.",
+	[Key.gamesTabAll]: "All",
+	[Key.gamesTabPlaying]: "Playing",
+	[Key.gamesTabOwned]: "Owned",
+	[Key.gamesTabWishlist]: "Wishlist",
+	[Key.gamesFilterOnSale]: "On Sale",
+	[Key.gamesSearchPlaceholder]: "Search games or platform...",
+	[Key.gamesSortPlaytime]: "Most played",
+	[Key.gamesSortDiscount]: "Biggest discount",
+	[Key.gamesSortPrice]: "Lowest price",
+	[Key.gamesSortRating]: "Highest rating",
+	[Key.gamesNoResults]: "No matching games found",
+	[Key.gamesStatusPlaying]: "Playing",
+	[Key.gamesStatusCompleted]: "Completed",
+	[Key.gamesStatusOwned]: "Owned",
+	[Key.gamesStatusWishlist]: "Wishlist",
+	[Key.gamesStatusDropped]: "Dropped",
+	[Key.gamesPlaytime]: "Playtime",
+	[Key.gamesFree]: "Free",
+	[Key.gamesHistoricalLow]: "Historical Low",
+	[Key.gamesCurrentBest]: "Best Current Price",
+	[Key.gamesWhereToBuy]: "Where to buy",
+	[Key.gamesPriceHistory]: "Price History",
+	[Key.gamesPriceHistoryEmpty]:
+		"Price history chart requires ITAD_API_KEY. Open SteamDB below for full history & player charts.",
+	[Key.gamesPersonalNote]: "Personal Note",
+	[Key.gamesOpenSteam]: "Steam Store",
+	[Key.gamesOpenSteamDbPrice]: "SteamDB Price",
+	[Key.gamesOpenSteamDbCharts]: "SteamDB Charts",
+	[Key.gamesClose]: "Close",
+	[Key.gamesRange6M]: "6M",
+	[Key.gamesRange1Y]: "1Y",
+	[Key.gamesRangeAll]: "All",
+
 	// Pagination
 	[Key.paginationFirst]: "First",
 	[Key.paginationPrev]: "Previous",
