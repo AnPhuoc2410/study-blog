@@ -35,6 +35,8 @@ const pages = resolvePageToggles({
 	mal: true,
 	// TMDB 电影页面开关
 	tmdb: true,
+	// Games / Steam 页面开关
+	games: true,
 
 	// ── 关于 (About) ──────────────────────────────────
 
@@ -352,6 +354,12 @@ export const siteConfig: SiteConfig = {
 		language: "vi-VN",
 	},
 
+	// ── Games 配置 ──────────────────────────────────────
+	// 无需 API Key，游戏列表在 src/config/gamesConfig.ts 中管理
+	games: {
+		country: "VN",
+	},
+
 	// ── GitHub 个人项目配置 ──────────────────────────────────
 	// Token 不放在这里，请设置环境变量 GITHUB_TOKEN
 	projectsGithub: {
@@ -384,6 +392,7 @@ export const siteConfig: SiteConfig = {
 			"*.bilibili.com",
 			"*.myanimelist.net",
 			"*.vndb.org",
+			"*.steamstatic.com",
 		],
 	},
 

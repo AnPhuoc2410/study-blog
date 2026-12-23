@@ -94,6 +94,7 @@ export type SiteConfig = {
 		vndb: boolean;
 		mal: boolean; // MyAnimeList 页面开关
 		tmdb: boolean; // TMDB 电影页面开关
+		games: boolean; // Games / Steam 页面开关
 		gallery: boolean; // 相册页面开关
 		bilibili: boolean; // 哔哩哔哩追番页面开关
 		dynamic: boolean; // 动态页面开关
@@ -221,6 +222,11 @@ export type SiteConfig = {
 		imageBaseUrl?: string; // 海报基础地址（含尺寸）
 		detailBaseUrl?: string; // 详情页基础地址，末尾需要带 /
 		language?: string; // 返回内容语言，如 vi-VN
+	};
+
+	// Games 页面开关（数据配置在 src/config/gamesConfig.ts，无需 API key）
+	games?: {
+		country?: string; // Steam Store 国家代码，默认 "VN"
 	};
 
 	// GitHub 个人项目配置（token 为机密，仅通过环境变量 GITHUB_TOKEN 提供）

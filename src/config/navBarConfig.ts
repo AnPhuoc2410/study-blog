@@ -65,6 +65,9 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 电影 (TMDB)
 			LinkPresets.Movies,
 
+			// 游戏 (Steam / ITAD)
+			LinkPresets.Games,
+
 			// 相册
 			LinkPresets.Gallery,
 
@@ -226,6 +229,12 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/movies/",
 		icon: "material-symbols:movie-rounded",
 		pageKey: "tmdb",
+	},
+	Games: {
+		name: "游戏",
+		url: "/games/",
+		icon: "material-symbols:sports-esports-rounded",
+		pageKey: "games",
 	},
 	VNDB: {
 		name: "VNDB",
