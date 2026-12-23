@@ -230,18 +230,18 @@ export async function fetchGamesCollection(
 					: `manual-${entry.title || idx}`),
 			steamAppId: appId,
 			title: entry.title || (appId ? `Steam App ${appId}` : "Untitled Game"),
-			description: "",
-			developers: [],
-			genres: [],
-			releaseDate: "",
-			metacritic: null,
-			screenshots: [],
-			trailers: [],
+			description: entry.description ?? "",
+			developers: entry.developers ?? [],
+			genres: entry.genres ?? [],
+			releaseDate: entry.releaseDate ?? "",
+			metacritic: entry.metacritic ?? null,
+			screenshots: entry.screenshots ?? [],
+			trailers: entry.trailers ?? [],
 			coverUrl:
-				entry.coverUrl ??
+				entry.coverUrl ||
 				(appId !== undefined ? getSteamPosterUrl(appId) : null),
 			fallbackCoverUrl:
-				entry.fallbackCoverUrl ??
+				entry.fallbackCoverUrl ||
 				(appId !== undefined ? getSteamHeaderUrl(appId) : null),
 			platform: entry.platform ?? (appId !== undefined ? "steam" : "pc"),
 			status: entry.status ?? "owned",

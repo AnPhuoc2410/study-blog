@@ -456,7 +456,7 @@ const hasMediaStrip = $derived(
 								rel="noopener noreferrer nofollow"
 								class="inline-flex items-center justify-center rounded-xl bg-(--primary) px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90"
 							>
-								{i18n(I18nKey.gamesOpenSteam)}
+								{game.steamAppId ? i18n(I18nKey.gamesOpenSteam) : "Official Site"}
 							</a>
 						{/if}
 						{#if game.steamDbPriceUrl}

@@ -31,10 +31,24 @@ export type ManualGameEntry = {
 	steamAppId?: number;
 	/** Game title. Optional if steamAppId is set and fetched from Steam. */
 	title?: string;
-	/** Custom vertical cover URL. Optional if steamAppId is set. */
+	/** Custom vertical cover URL (remote URL or local path in /public). Optional if steamAppId is set. */
 	coverUrl?: string;
-	/** Fallback landscape cover URL. */
+	/** Fallback landscape cover / hero backdrop URL. */
 	fallbackCoverUrl?: string;
+	/** Short synopsis (auto-fetched for Steam games; editable for non-Steam games). */
+	description?: string;
+	/** Studio / developer names. */
+	developers?: string[];
+	/** Genre tags. */
+	genres?: string[];
+	/** Release date label (e.g. "18 Nov, 2011"). */
+	releaseDate?: string;
+	/** Metacritic score (0 - 100). */
+	metacritic?: number;
+	/** In-game screenshot URLs (up to 4 shown in modal). */
+	screenshots?: string[];
+	/** Optional video trailers shown first in modal media strip. */
+	trailers?: GameTrailer[];
 	/** Primary platform. Defaults to "steam" when steamAppId is set, else "pc". */
 	platform?: GamePlatform;
 	/** Status (playing / completed / owned / wishlist / dropped). */
