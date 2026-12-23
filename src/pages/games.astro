@@ -1,0 +1,102 @@
+---
+import { Icon } from "astro-icon/components";
+import GamesGrid from "@/components/pages/games/GamesGrid.svelte";
+import { gamesConfig, siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import MainGridLayout from "@/layouts/MainGridLayout.astro";
+import "@/styles/pages/common.css";
+import "@/styles/pages/media-grid.css";
+import { formatDateI18n } from "@/utils/date-utils";
+import { fetchGamesCollection } from "@/utils/games-utils";
+
+if (!siteConfig.pages.games) {
+	return Astro.redirect("/404/");
+}
+
+const buildTime = formatDateI18n(new Date());
+const country = siteConfig.games?.country || "VN";
+const isConfigured = gamesConfig.manualGames.length > 0;
+
+let items: Awaited<ReturnType<typeof fetchGamesCollection>>["items"] = [];
+let fetchFailed = false;
+
+if (isConfigured) {
+	try {
+		const result = await fetchGamesCollection({
+			country,
+			config: gamesConfig,
+		});
+		items = result.items;
+		fetchFailed = result.fetchFailed;
+		console.log(`[Games] Loaded ${items.length} games`);
+	} catch (error) {
+		console.error("[Games] Failed to fetch games:", error);
+		fetchFailed = true;
+	}
+}
+---
+
+<MainGridLayout title={i18n(I18nKey.games)} description={i18n(I18nKey.gamesSubtitle)}>
+  <div class="flex w-full rounded-(--radius-large) overflow-hidden relative min-h-32">
+    <div class="card-base z-10 px-4 sm:px-6 md:px-9 py-4 sm:py-6 relative w-full">
+      <div class="relative w-full mb-8">
+        <div class="mb-6">
+          <div class="page-heading">
+            <div class="page-icon" aria-hidden="true">
+              <Icon name="material-symbols:sports-esports-rounded" />
+            </div>
+            <div>
+              <h2>{i18n(I18nKey.games)}</h2>
+              <p>{i18n(I18nKey.gamesSubtitle)}</p>
+            </div>
+            <p class="page-updated">
+              <span>{i18n(I18nKey.gamesLastUpdated)}</span>
+              <span>{buildTime}</span>
+            </p>
+          </div>
+        </div>
+
+        {!isConfigured ? (
+          <div class="text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.gamesNotConfigured)}
+            </h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              {i18n(I18nKey.gamesNotConfiguredDesc)}
+            </p>
+          </div>
+        ) : fetchFailed ? (
+          <div class="text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:error-outline" class="text-[2rem] text-red-500" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.gamesFetchError)}
+            </h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              {i18n(I18nKey.gamesFetchErrorDesc)}
+            </p>
+          </div>
+        ) : items.length > 0 ? (
+          <GamesGrid client:load items={items} />
+        ) : (
+          <div class="text-center py-16">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-(--btn-regular-bg) rounded-full mb-6 border border-(--line-divider)">
+              <Icon name="material-symbols:settings" class="text-[2rem] text-(--btn-content)" />
+            </div>
+            <h2 class="text-xl font-semibold text-black/80 dark:text-white/80 mb-3">
+              {i18n(I18nKey.gamesEmpty)}
+            </h2>
+            <p class="text-black/60 dark:text-white/60 mb-4 max-w-md mx-auto">
+              {i18n(I18nKey.gamesEmptyReason)}
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</MainGridLayout>
