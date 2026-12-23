@@ -3,6 +3,7 @@ import type {
 	GameItem,
 	GamePlatform,
 	GamesConfig,
+	GameTrailer,
 } from "@/types/games";
 
 const STEAM_STORE_API_BASE = "https://store.steampowered.com/api";
@@ -145,6 +146,14 @@ export function buildGameTabs(
 	];
 }
 
+export function extractYouTubeId(url: string): string | null {
+	const trimmed = url.trim();
+	const match = trimmed.match(
+		/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/,
+	);
+	return match?.[1] ?? null;
+}
+
 function stripHtml(input: string): string {
 	return input
 		.replace(/<[^>]*>/g, "")
@@ -222,6 +231,23 @@ export async function fetchGamesCollection(
 
 	const items: GameItem[] = config.manualGames.map((entry, idx) => {
 		const appId = entry.steamAppId;
+		const manualTrailers: GameTrailer[] = [...(entry.trailers ?? [])];
+		const manualScreenshots: string[] = [];
+
+		for (const url of entry.screenshots ?? []) {
+			const ytId = extractYouTubeId(url);
+			if (ytId) {
+				manualTrailers.push({
+					id: -1000 - manualTrailers.length,
+					name: `${entry.title || "Game"} — Trailer`,
+					thumbnail: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`,
+					youtubeId: ytId,
+				});
+			} else if (url.trim()) {
+				manualScreenshots.push(url);
+			}
+		}
+
 		return {
 			id:
 				entry.id ||
@@ -235,8 +261,8 @@ export async function fetchGamesCollection(
 			genres: entry.genres ?? [],
 			releaseDate: entry.releaseDate ?? "",
 			metacritic: entry.metacritic ?? null,
-			screenshots: entry.screenshots ?? [],
-			trailers: entry.trailers ?? [],
+			screenshots: manualScreenshots,
+			trailers: manualTrailers,
 			coverUrl:
 				entry.coverUrl ||
 				(appId !== undefined ? getSteamPosterUrl(appId) : null),

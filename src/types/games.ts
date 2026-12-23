@@ -79,6 +79,7 @@ export type GameTrailer = {
 	mp4Url?: string;
 	webmUrl?: string;
 	hlsUrl?: string;
+	youtubeId?: string;
 };
 
 export type GameItem = {

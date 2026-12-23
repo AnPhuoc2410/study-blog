@@ -33,6 +33,26 @@ let activeScreenshot = $state<string | null>(null);
 let activeTrailer = $state<GameTrailer | null>(null);
 let useFallbackPoster = $state(false);
 let videoEl = $state<HTMLVideoElement | null>(null);
+let mediaStripEl = $state<HTMLDivElement | null>(null);
+let canScrollPrev = $state(false);
+let canScrollNext = $state(false);
+
+function updateCarouselArrows() {
+	if (!mediaStripEl) {
+		canScrollPrev = false;
+		canScrollNext = false;
+		return;
+	}
+	const { scrollLeft, scrollWidth, clientWidth } = mediaStripEl;
+	canScrollPrev = scrollLeft > 2;
+	canScrollNext = scrollLeft + clientWidth < scrollWidth - 2;
+}
+
+function slideMedia(direction: -1 | 1) {
+	if (!mediaStripEl) return;
+	const step = Math.max(200, mediaStripEl.clientWidth * 0.75);
+	mediaStripEl.scrollBy({ left: direction * step, behavior: "smooth" });
+}
 
 $effect(() => {
 	// Reset local modal preview state whenever a different game opens
@@ -40,6 +60,10 @@ $effect(() => {
 	activeScreenshot = null;
 	activeTrailer = null;
 	useFallbackPoster = false;
+	queueMicrotask(() => {
+		if (mediaStripEl) mediaStripEl.scrollLeft = 0;
+		updateCarouselArrows();
+	});
 });
 
 function loadHlsScript(): Promise<HlsConstructor | null> {
@@ -188,7 +212,7 @@ const hasMediaStrip = $derived(
 );
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} onresize={updateCarouselArrows} />
 
 {#if game}
 	<div
@@ -244,15 +268,25 @@ const hasMediaStrip = $derived(
 				{#if activeTrailer}
 					<!-- Trailer Player -->
 					<div class="relative z-10 w-full bg-black">
-						<video
-							bind:this={videoEl}
-							poster={activeTrailer.thumbnail}
-							controls
-							playsinline
-							class="aspect-video w-full block bg-black"
-						>
-							<track kind="captions" />
-						</video>
+						{#if activeTrailer.youtubeId}
+							<iframe
+								src={`https://www.youtube-nocookie.com/embed/${activeTrailer.youtubeId}?autoplay=1&rel=0`}
+								title={activeTrailer.name}
+								class="aspect-video w-full block border-0 bg-black"
+								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+								allowfullscreen
+							></iframe>
+						{:else}
+							<video
+								bind:this={videoEl}
+								poster={activeTrailer.thumbnail}
+								controls
+								playsinline
+								class="aspect-video w-full block bg-black"
+							>
+								<track kind="captions" />
+							</video>
+						{/if}
 						<div class="flex items-center justify-between gap-3 px-4 py-2.5 bg-neutral-950/95 border-b border-white/10">
 							<span class="text-xs sm:text-sm font-medium text-white/90 truncate">
 								{activeTrailer.name}
@@ -367,60 +401,92 @@ const hasMediaStrip = $derived(
 				{/if}
 
 				{#if hasMediaStrip}
-					<div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-						{#each game.trailers.slice(0, 1) as trailer (trailer.id)}
+					<div class="relative group/carousel">
+						{#if canScrollPrev}
 							<button
 								type="button"
-								onclick={() => selectTrailer(trailer)}
-								class={[
-									"group relative aspect-video overflow-hidden rounded-lg bg-neutral-900 cursor-pointer ring-1 transition-all",
-									activeTrailer?.id === trailer.id
-										? "ring-2 ring-(--primary) opacity-100"
-										: "ring-(--line-divider) opacity-90 hover:opacity-100 hover:scale-[1.03]",
-								]}
-								aria-label={`Play trailer: ${trailer.name}`}
-								title={trailer.name}
+								onclick={() => slideMedia(-1)}
+								aria-label="Previous media"
+								class="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white shadow-md ring-1 ring-white/20 backdrop-blur-sm transition-all hover:bg-black/85 hover:scale-105 cursor-pointer"
 							>
-								<img
-									src={trailer.thumbnail}
-									alt={trailer.name}
-									loading="lazy"
-									decoding="async"
-									referrerpolicy="no-referrer"
-									class="h-full w-full object-cover"
-								/>
-								<span class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-									<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-md transition-transform group-hover:scale-110">
-										<svg class="h-3.5 w-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-											<path d="M8 5v14l11-7z" />
-										</svg>
-									</span>
-								</span>
+								<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+								</svg>
 							</button>
-						{/each}
+						{/if}
 
-						{#each game.screenshots.slice(0, game.trailers.length > 0 ? 3 : 4) as shot (shot)}
+						<div
+							bind:this={mediaStripEl}
+							onscroll={updateCarouselArrows}
+							class="media-strip flex gap-2.5 overflow-x-auto scroll-smooth snap-x snap-mandatory"
+						>
+							{#each game.trailers.slice(0, 1) as trailer (trailer.id)}
+								<button
+									type="button"
+									onclick={() => selectTrailer(trailer)}
+									class={[
+										"group relative aspect-video shrink-0 w-[calc(50%-0.3125rem)] sm:w-[calc(25%-0.47rem)] snap-start overflow-hidden rounded-lg bg-neutral-900 cursor-pointer ring-1 transition-all",
+										activeTrailer?.id === trailer.id
+											? "ring-2 ring-(--primary) opacity-100"
+											: "ring-(--line-divider) opacity-90 hover:opacity-100",
+									]}
+									aria-label={`Play trailer: ${trailer.name}`}
+									title={trailer.name}
+								>
+									<img
+										src={trailer.thumbnail}
+										alt={trailer.name}
+										loading="lazy"
+										decoding="async"
+										referrerpolicy="no-referrer"
+										class="h-full w-full object-cover"
+									/>
+									<span class="absolute inset-0 bg-black/35 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+										<span class="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-black shadow-md transition-transform group-hover:scale-110">
+											<svg class="h-3.5 w-3.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+												<path d="M8 5v14l11-7z" />
+											</svg>
+										</span>
+									</span>
+								</button>
+							{/each}
+
+							{#each game.screenshots as shot (shot)}
+								<button
+									type="button"
+									onclick={() => selectScreenshot(shot)}
+									class={[
+										"group relative aspect-video shrink-0 w-[calc(50%-0.3125rem)] sm:w-[calc(25%-0.47rem)] snap-start overflow-hidden rounded-lg bg-neutral-900 cursor-pointer ring-1 transition-all",
+										activeScreenshot === shot
+											? "ring-2 ring-(--primary) opacity-100"
+											: "ring-(--line-divider) opacity-85 hover:opacity-100",
+									]}
+									aria-label="Preview screenshot"
+								>
+									<img
+										src={shot}
+										alt=""
+										loading="lazy"
+										decoding="async"
+										referrerpolicy="no-referrer"
+										class="h-full w-full object-cover"
+									/>
+								</button>
+							{/each}
+						</div>
+
+						{#if canScrollNext}
 							<button
 								type="button"
-								onclick={() => selectScreenshot(shot)}
-								class={[
-									"group relative aspect-video overflow-hidden rounded-lg bg-neutral-900 cursor-pointer ring-1 transition-all",
-									activeScreenshot === shot
-										? "ring-2 ring-(--primary) opacity-100"
-										: "ring-(--line-divider) opacity-85 hover:opacity-100 hover:scale-[1.03]",
-								]}
-								aria-label="Preview screenshot"
+								onclick={() => slideMedia(1)}
+								aria-label="Next media"
+								class="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/65 text-white shadow-md ring-1 ring-white/20 backdrop-blur-sm transition-all hover:bg-black/85 hover:scale-105 cursor-pointer"
 							>
-								<img
-									src={shot}
-									alt=""
-									loading="lazy"
-									decoding="async"
-									referrerpolicy="no-referrer"
-									class="h-full w-full object-cover"
-								/>
+								<svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+								</svg>
 							</button>
-						{/each}
+						{/if}
 					</div>
 				{/if}
 
@@ -501,6 +567,13 @@ const hasMediaStrip = $derived(
 	.game-dossier::-webkit-scrollbar-thumb {
 		background-color: rgba(128, 128, 128, 0.35);
 		border-radius: 9999px;
+	}
+	.media-strip {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+	.media-strip::-webkit-scrollbar {
+		display: none;
 	}
 	@keyframes dossierIn {
 		from {
