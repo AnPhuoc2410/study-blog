@@ -569,7 +569,8 @@ export const vi: Translation = {
 
 	// Trang thư viện ảnh
 	[Key.gallery]: "Thư viện ảnh",
-	[Key.galleryDescription]: "Lưu giữ những khoảnh khắc đẹp trong cuộc sống",
+	[Key.galleryDescription]:
+		"Góc ảnh linh kiện PC, phần cứng và vi mạch điện tử",
 	[Key.galleryPhotos]: "ảnh",
 	[Key.galleryAlbums]: "album",
 	[Key.galleryNoAlbums]: "Chưa có album nào",

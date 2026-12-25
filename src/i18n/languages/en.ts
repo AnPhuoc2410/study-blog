@@ -572,7 +572,7 @@ export const en: Translation = {
 
 	// Gallery Page
 	[Key.gallery]: "Gallery",
-	[Key.galleryDescription]: "Capturing beautiful moments in life",
+	[Key.galleryDescription]: "PC hardware, components & electronics photography",
 	[Key.galleryPhotos]: "photos",
 	[Key.galleryAlbums]: "albums",
 	[Key.galleryNoAlbums]: "No albums yet",
