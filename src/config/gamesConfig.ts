@@ -400,8 +400,10 @@ export const gamesConfig: GamesConfig = {
 			rating: 9.5,
 			playtimeHours: 250,
 			pinned: true,
-			coverUrl: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Vanilla-PMP_Collection-Carousel-0_Buzzy-Bees_1280x768.jpg",
-			fallbackCoverUrl: "https://www.minecraft.net/content/dam/games/minecraft/key-art/Vanilla-PMP_Collection-Carousel-0_Buzzy-Bees_1280x768.jpg",
+			coverUrl:
+				"https://www.minecraft.net/content/dam/games/minecraft/key-art/Vanilla-PMP_Collection-Carousel-0_Buzzy-Bees_1280x768.jpg",
+			fallbackCoverUrl:
+				"https://www.minecraft.net/content/dam/games/minecraft/key-art/Vanilla-PMP_Collection-Carousel-0_Buzzy-Bees_1280x768.jpg",
 			developers: ["Mojang Studios"],
 			releaseDate: "18 Nov, 2011",
 			metacritic: 93,
@@ -414,7 +416,7 @@ export const gamesConfig: GamesConfig = {
 				"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/PLAYTOGETHERPDPScreenshotRefresh2024_exitingPortal_01.png",
 				"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPERIENCE_MORE_MinecraftEDU_PrivacyProdigy_darkWeb.png",
 				"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/CREATE_BuildAlmostAnything.png",
-				"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPLORE_PDPScreenshotRefresh2024_multipleBiomes_01.png"
+				"https://www.minecraft.net/content/dam/minecraftnet/games/minecraft/screenshots/EXPLORE_PDPScreenshotRefresh2024_multipleBiomes_01.png",
 			],
 			note: "Chơi chill sau giờ làm, đang xây căn cứ tự động (farm sắt & dân làng) ở chế độ Survival.",
 			storeUrl: "https://www.minecraft.net/en-us/about-minecraft",
@@ -426,8 +428,10 @@ export const gamesConfig: GamesConfig = {
 			status: "playing",
 			rating: 8.3,
 			playtimeHours: 180,
-			coverUrl: "https://wiki.playvalorant.com/en-us/images/thumb/Valorant_Cover_Art.jpg/800px-Valorant_Cover_Art.jpg?707f4",
-			fallbackCoverUrl: "https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg",
+			coverUrl:
+				"https://wiki.playvalorant.com/en-us/images/thumb/Valorant_Cover_Art.jpg/800px-Valorant_Cover_Art.jpg?707f4",
+			fallbackCoverUrl:
+				"https://upload.wikimedia.org/wikipedia/commons/f/fc/Valorant_logo_-_pink_color_version.svg",
 			developers: ["Riot Games"],
 			releaseDate: "2 Jun, 2020",
 			metacritic: 80,
@@ -438,7 +442,7 @@ export const gamesConfig: GamesConfig = {
 				"https://youtu.be/lWr6dhTcu-E?si=R5LWMUCiasu8eqc-",
 				"https://cdn.mobygames.com/screenshots/9714969-valorant-windows-general-loading-screen.jpg",
 				"https://cdn.mobygames.com/screenshots/9714972-valorant-windows-loading-screen-for-the-ascent-map.jpg",
-				"https://cdn.mobygames.com/screenshots/9701535-valorant-windows-practising-an-ability-in-the-tutorial.jpg"
+				"https://cdn.mobygames.com/screenshots/9701535-valorant-windows-practising-an-ability-in-the-tutorial.jpg",
 			],
 			note: "Bắn rank và custom cùng bạn bè cho giải khuây, chủ yếu luyện aim và check góc ở các map quen.",
 			storeUrl: "https://playvalorant.com/",
@@ -450,8 +454,10 @@ export const gamesConfig: GamesConfig = {
 			status: "completed",
 			rating: 8.5,
 			playtimeHours: 12,
-			coverUrl: "https://cdn.mobygames.com/covers/4229464-teenage-mutant-ninja-turtles-windows-front-cover.jpg",
-			fallbackCoverUrl: "https://cdn.mobygames.com/screenshots/10126200-teenage-mutant-ninja-turtles-windows-this-seems-a-familiar-openi.jpg",
+			coverUrl:
+				"https://cdn.mobygames.com/covers/4229464-teenage-mutant-ninja-turtles-windows-front-cover.jpg",
+			fallbackCoverUrl:
+				"https://cdn.mobygames.com/screenshots/10126200-teenage-mutant-ninja-turtles-windows-this-seems-a-familiar-openi.jpg",
 			developers: ["Konami"],
 			releaseDate: "21 Oct, 2003",
 			genres: ["Beat 'em up", "Action", "Co-op"],
@@ -463,7 +469,7 @@ export const gamesConfig: GamesConfig = {
 				"https://cdn.mobygames.com/screenshots/10435963-teenage-mutant-ninja-turtles-windows-main-menu.jpg",
 				"https://cdn.mobygames.com/screenshots/10435966-teenage-mutant-ninja-turtles-windows-character-selection.jpg",
 				"https://cdn.mobygames.com/screenshots/10436072-teenage-mutant-ninja-turtles-windows-beginning.jpg",
-				"https://cdn.mobygames.com/screenshots/10436081-teenage-mutant-ninja-turtles-windows-bash.jpg"
+				"https://cdn.mobygames.com/screenshots/10436081-teenage-mutant-ninja-turtles-windows-bash.jpg",
 			],
 			note: "",
 		},
@@ -474,8 +480,10 @@ export const gamesConfig: GamesConfig = {
 			status: "owned",
 			rating: 8.0,
 			playtimeHours: 22,
-			coverUrl: "https://cdn.mobygames.com/covers/9370121-kamen-rider-memory-of-heroez-playstation-4-front-cover.jpg",
-			fallbackCoverUrl: "https://cdn.mobygames.com/covers/9370121-kamen-rider-memory-of-heroez-playstation-4-front-cover.jpg",
+			coverUrl:
+				"https://cdn.mobygames.com/covers/9370121-kamen-rider-memory-of-heroez-playstation-4-front-cover.jpg",
+			fallbackCoverUrl:
+				"https://cdn.mobygames.com/covers/9370121-kamen-rider-memory-of-heroez-playstation-4-front-cover.jpg",
 			developers: ["NatsumeAtari"],
 			releaseDate: "29 Oct, 2020",
 			genres: ["Action", "Hack and Slash"],
@@ -486,7 +494,7 @@ export const gamesConfig: GamesConfig = {
 				"https://images.ctfassets.net/pkeegl0voupm/1OpCxHRtcJNaySg4KKHwMW/8b8e947d9d9ef1f4c64f71ba16dc608f/1_1______________________________________________________.jpg?fm=jpg&q=60",
 				"https://images.ctfassets.net/pkeegl0voupm/5KkZhwPRaa8wpGTbeeEW5V/da3d914def03b292140d32e4da8792f6/4_4___________________________________________________________________________.jpg?fm=jpg&q=60",
 				"https://images.ctfassets.net/pkeegl0voupm/39SfIYF45chVv61MsldOQe/09bf7fb15b877688428535b8184ab918/5_5_________________________________WVS____________.jpg?fm=jpg&q=60",
-				"https://images.ctfassets.net/pkeegl0voupm/69NhPxGiClNk2hVkjOxxYt/191c6bf393abe619b7495f918b36228d/6_6_________________________________OOOVS____________.jpg?fm=jpg&q=60"
+				"https://images.ctfassets.net/pkeegl0voupm/69NhPxGiClNk2hVkjOxxYt/191c6bf393abe619b7495f918b36228d/6_6_________________________________OOOVS____________.jpg?fm=jpg&q=60",
 			],
 			note: "",
 			storeUrl:
