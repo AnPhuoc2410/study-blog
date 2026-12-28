@@ -40,7 +40,7 @@ Use the routing rules below so overlapping skills do not conflict and multi-skil
 ### Default Workflows (Auto-Applied)
 
 - **Writing a new blog post** (e.g. "write a blog post about…", "viết bài blog về…"):
-  1. **Research & Fact-Check:** When the topic needs current docs, specs, benchmarks, or context beyond the user's rough notes, use **Parallel MCP** (`parallel_parallel-search`: `web_search`, `web_fetch`) guided by `deep-research`. Before finalizing, verify numbers, product specs, software versions, and technical claims with `fact-checker`.
+  1. **Research & Fact-Check:** When the topic needs current docs, specs, benchmarks, or context beyond the user's rough notes, use `deep-research` (parallel `research`/`browser` subagents combined with **Parallel MCP** `parallel_parallel-search`: `web_search`, `web_fetch`). For standalone deep-research reports that benefit from charts, cutaways, or illustrations, pair with `research-visuals`. Before finalizing, verify numbers, product specs, software versions, and technical claims with `fact-checker`.
   2. **Structure & Template:** Pick the matching blueprint from `.agents/skills/blog/templates/` (e.g. `tutorial.md`, `how-to-guide.md`, `comparison.md`, `product-review.md`, `listicle.md`, `case-study.md`, `pillar-page.md`, `thought-leadership.md`) and consult `.agents/skills/blog/references/content-rules.md` as guidance. Match existing Firefly post frontmatter in `src/content/posts/`. **Important:** `.agents/skills/blog` is installed standalone without sibling sub-skills (`blog-write`, etc.) or `claude-blog` Python scripts (`blog_preflight.py`, `blog_render.py`, `load_untrusted_root.py`), so use its `templates/` and `references/` directly and never fail or block on missing scripts/sub-skills.
   3. **Voice, Vietnamese Craft & Storytelling (required):**
      - Read `.agents/voice-profile.md` first and select **Mode A (Tech/Study)** or **Mode B (Gear/Personal Story)**.
@@ -61,7 +61,7 @@ Use the routing rules below so overlapping skills do not conflict and multi-skil
   - Structured data / rich results (JSON-LD) → `schema`
 - **Designing or improving blog UI:**
   1. Check `modern-web-guidance` first for modern HTML/CSS/client-side web APIs.
-  2. Use `impeccable` as the **primary** UI design and polish skill (use `Read` mode for article/blog reading layouts; use sub-playbooks like `typeset`, `layout`, `polish`, `animate`, `critique`, `audit`). Do not load `frontend-design` in parallel with `impeccable` for the same task unless the user explicitly requests `frontend-design`. Use `svelte-core-bestpractices` when authoring or refactoring `.svelte` islands.
+  2. Use `impeccable` as the **primary** skill for refining, auditing, and polishing existing Firefly blog UI (use `Read` mode for article/blog reading layouts; use sub-playbooks like `typeset`, `layout`, `polish`, `animate`, `critique`, `audit`). Use `gemini-frontend-design` for greenfield pages, interactive showcase demos, or full visual redesigns. Do not load `gemini-frontend-design` and `impeccable` in parallel on the same task unless explicitly requested. Use `svelte-core-bestpractices` when authoring or refactoring `.svelte` islands.
   3. Run `web-design-guidelines` after UI edits to audit accessibility, contrast, responsiveness, and interface polish.
   4. Verify rendered UI changes visually with `agent-browser` (or available browser tooling) against the local dev/preview server.
 
@@ -69,7 +69,8 @@ Use the routing rules below so overlapping skills do not conflict and multi-skil
 
 | Skill / Asset | Primary Role | Do NOT Use For / Conflict Guard |
 |---|---|---|
-| `deep-research` + **Parallel MCP** | Multi-source web/docs research with source credibility checks before drafting. | Do not skip citing sources; defer final claim verification to `fact-checker`. |
+| `deep-research` + **Parallel MCP** | Parallel multi-agent web/docs research with primary-source verification and inline citations before drafting or for standalone reports. | Do not skip primary sources; defer final claim verification to `fact-checker`. |
+| `research-visuals` | Companion to `deep-research` for subtractive HTML/SVG charts, hardware cutaways, editorial/science illustrations, and maps in research reports. | Keep tables native; skip on text-only asks; prefer `diagram-design` / `baoyu-infographic` / `baoyu-cover-image` for Dracula-Purple Firefly blog posts. |
 | `fact-checker` | Verifying technical specs, benchmarks, versions, prices, and factual claims pre-publish. | Verification only; do not rewrite the author's personal voice or opinions. |
 | `blog` | Source of 12 post structural templates (`templates/`) and editorial references (`references/`). | Do not invoke missing `/blog` sibling sub-skills or Python preflight/render scripts; defer SEO/AI-SEO/humanizing execution to the dedicated skills below. |
 | `content-strategy` | Topic ideation, editorial calendars, topic clusters, deciding what to write next. | Do not use for drafting full articles or UI copy. |
@@ -87,8 +88,8 @@ Use the routing rules below so overlapping skills do not conflict and multi-skil
 | `baoyu-infographic` | Visual summary infographics for study/comparison posts (pair with built-in `image-generator` when rendering). | Infographics only; use `diagram-design` for clean inline technical SVG diagrams. |
 | `baoyu-cover-image` | Cohesive cover/thumbnail art direction & prompts matching blog branding (pair with built-in `image-generator`). | Cover/hero artwork only; do not use for technical diagrams. |
 | `svelte-core-bestpractices` | Svelte 5 best practices for interactive blog demos and Firefly Svelte islands. | Svelte component code only; defer visual direction to `impeccable`. |
-| `impeccable` | Primary UI/UX design, redesign, typography, layout, animation, critique, and polish (`Read` mode for blog articles). | Primary over `frontend-design` so design directives do not collide. |
-| `frontend-design` | Fallback / standalone aesthetic direction for greenfield visual concepts. | Skip when `impeccable` is already active unless explicitly requested by the user. |
+| `impeccable` | Primary UI/UX refinement, typography, layout, animation, critique, audit, and polish for existing Firefly blog UI (`Read` mode for articles). | Primary over `gemini-frontend-design` for incremental blog UI work so design directives do not collide. |
+| `gemini-frontend-design` | Gemini-tuned frontend design direction for greenfield pages, interactive demos, or full redesigns (layout, typography discipline, anti-clutter, visual QA). | Do not load in parallel with `impeccable` on the same task; use `impeccable` for incremental refinement/audit of existing Firefly UI. |
 | `web-design-guidelines` | Post-implementation UI code compliance audit (accessibility, UX, interface guidelines). | Audit/review only; use `impeccable` to plan and build visual changes. |
 | `modern-web-guidance` | Up-to-date HTML/CSS/DOM/browser API best practices (global skill). | Standards reference only, not visual art direction. |
 | `agent-browser` | Browser automation, visual QA, screenshots, and interactive testing of local/live pages. | Testing/verification only. |
